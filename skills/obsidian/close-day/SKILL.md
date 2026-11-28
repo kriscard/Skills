@@ -52,6 +52,12 @@ commitments. Link evidence where it helps.
 
 Completion: every factual statement has a source and proposed notes/actions are visibly suggestions.
 
+### Personal-project tweet check (every review)
+
+Look only for a concrete observation from today's activity on an identifiable personal project in the available evidence or Chris's current message. A morning intention, employer work, meetings, private reflections, and material of uncertain ownership are not eligible. Do not search other sessions, notes, or Git for content to post.
+
+If eligible, select one publishable observation, strip private context, and use `tweet-today` with only that observation (plus public conversational context if a reply is relevant). Never pass the full review, source notes, or meeting excerpts. Present one suggested contribution and why, in the conversation only. Otherwise report “No personal-project tweet candidate in today’s evidence.” Neither outcome changes the approved write set.
+
 ## 3. Discuss what is worth keeping
 
 For each Atomic Note candidate, read the catalog and plausible existing notes. Propose a new draft,
@@ -90,4 +96,5 @@ Completion: every approved write is verified and no other daily-note content cha
 
 | Priority | Load when | Reference |
 | --- | --- | --- |
+| 1 | Drafting from an eligible personal-project observation | `../../writing/tweet-today/SKILL.md` |
 | 1 | Fetching missing meeting snapshots from Granola during the day review | `../import-meetings/SKILL.md` |

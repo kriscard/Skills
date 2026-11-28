@@ -83,7 +83,7 @@ before installing this version rather than silently overwriting it.
 | `blog` | Writes and revises developer-facing posts around one sharp insight |
 | `docs` | Creates READMEs, API docs, architecture docs, RFCs, design docs, and ADRs |
 | `talk` | Builds technical CFP submissions, talk outlines, and slide flows |
-| `tweet-today` | Generates categorized Twitter/X post options from current work or a topic |
+| `tweet-today` | Finds a shareable moment or drafts a post, reply, or follow-up from concrete evidence |
 
 ### Productivity
 

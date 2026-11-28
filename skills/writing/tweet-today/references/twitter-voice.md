@@ -72,9 +72,7 @@ I never get why people use [tool] to recreate [old workflow].
 Use for exploration days.
 
 ```text
-I'm diving more into [tool/ecosystem] this week, and there are some really cool things there.
-
-Worth checking out.
+I expected [specific behavior] when I tried [action]. Instead, [what I actually saw].
 ```
 
 ### Code/image-led note

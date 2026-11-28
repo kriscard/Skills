@@ -1,69 +1,37 @@
 ---
 name: tweet-today
-description: Draft specific Twitter/X posts from a concrete work receipt, lesson, opinion, code detail, or user draft. Use when the user asks what to tweet or a receipt workflow requests social options.
-argument-hint: "[topic, today summary, or conversation excerpt]"
+description: Find a tweet idea in the current conversation or draft a Twitter/X post, reply, or follow-up from a concrete observation. Use when asked what to tweet, reviewing a session for a shareable moment, or receiving a personal-project handoff from close-day.
+argument-hint: "[find an idea | draft from an observation]"
 ---
 
 # Tweet Today
 
-Produce at least three distinct single-post options grounded in real evidence. Use `blog` for an essay and `standup` for a team update.
+Help Chris notice one contribution another engineer could use or respond to. Ask: **What happened? Who would care? Where does it belong?**
 
-## 1. Find receipts
+## Find the moment
 
-Use the nearest source: current conversation, user draft, supplied daily summary, or structured receipt from another workflow. A receipt is a shipped change, fixed bug, observed detail, tested tool, decision, mistake, screenshot, or changed opinion.
+Use the supplied observation, draft, or current conversation. For a workflow handoff, stay within the selected evidence. Do not search other sessions. Request permission before inspecting Git or notes.
 
-If the source lacks a subject, stance, or concrete proof, ask only for the missing piece. Request permission before inspecting notes or Git.
+Look for an expectation that failed, a constraint that decided a trade-off, an interaction worth showing, or the result of trying someone's suggestion. A planned change is not a result. If there's no subject, ask one recall question: “What did you last have to show someone rather than explain?” If a promising claim lacks a detail, ask for just that detail. No candidate is better than invented filler.
 
-Complete when the evidence supports three genuinely different signals rather than three phrasings of one claim.
+For **idea finding**, stop at the specific moment and one sentence on why a particular reader might care. Do not silently turn a session review into finished copy.
 
-## 2. Run the public-safety gate
+## Choose the contribution
 
-Remove or generalize credentials, private URLs and repository names, customer data, unreleased metrics, internal architecture, config values, copied logs, and private backlinks. Keep receipt IDs and vault links as private workflow metadata.
+- **Follow-up reply:** someone suggested an approach and Chris tried it. Bring the actual result back to the original conversation.
+- **Reply:** the observation or question is mainly for the person who posted.
+- **Quote-post:** Chris has an independent point for his own readers and the original post supplies useful context.
+- **Standalone post:** a stranger can understand the observation once given the relevant project constraint or user task.
+- **Plain repost or skip:** the reaction adds no firsthand detail. Don't manufacture a take or force a question.
 
-For code, retain only the minimal public-safe lines and replace sensitive values with unmistakable placeholders.
+## Draft and explain
 
-Complete when every retained fact is publishable and traceable to the source.
+Use only publishable, source-grounded details. Exclude credentials, private URLs or repository names, customer data, unreleased metrics, internal architecture, config values, raw logs, and private backlinks. Check screenshots and snippets too; don't suggest sharing an unredacted private artifact. Keep workflow metadata out of the copy.
 
-## 3. Choose three signals
-
-Choose evidence-backed categories such as shipped work, learned lesson, UI detail, programming judgment, product trade-off, agent workflow, or tiny code example. Name why each signal is distinct.
-
-Useful frames:
-
-- I thought X; evidence Y changed it to Z.
-- I did X; the reusable lesson was Y.
-- X works poorly under condition Y; Z handled it better.
-- The visible bug was X; the underlying cause was Y.
-
-## 4. Draft
-
-Write one option per signal, each within the current platform limit unless the user requests a longer format. Make one point, keep claims proportional to evidence, and use a tiny snippet only when it communicates better than prose.
-
-Load `references/twitter-voice.md` for the final voice pass. A candidate fails when it could be posted unchanged by a generic developer account; repair it with a sharper receipt, named detail, or actual opinion.
-
-Complete when every option is safe, source-grounded, distinct, and recognizable as the user's voice.
-
-## 5. Present the choice
-
-```markdown
-Recommended:
-> [strongest option]
-
-Why this one: [specificity, evidence, or voice reason]
-
-Other options:
-1. **[signal]** — [post]
-2. **[signal]** — [post]
-```
-
-Return clarification questions instead of generic filler when evidence remains thin. Drafting does not imply posting or publication.
-
-## Completion gate
-
-The result is complete when at least three distinct candidates pass safety and voice checks, the recommendation is justified in one sentence, and no private workflow metadata appears in post text.
+For a draft, load the voice reference. Recommend one format, give the draft if that format needs copy, and name the detail that made the angle worth noticing. Keep one point per post, within the applicable length limit. Offer multiple options when requested and supported by distinct evidence. Do not save or publish as part of drafting.
 
 ## References
 
 | Priority | Load when | Reference |
 | --- | --- | --- |
-| 1 | Finalizing candidates in the user's voice or deciding whether a code/image-led post fits | `references/twitter-voice.md` |
+| 1 | Drafting or revising public copy in Chris's voice | `references/twitter-voice.md` |

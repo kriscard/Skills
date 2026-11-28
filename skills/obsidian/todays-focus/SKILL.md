@@ -119,6 +119,8 @@ explaining why it matters today. Connect operational evidence to goals, principl
 Use links to issues, messages, events, or vault notes where useful. These are judgments about attention,
 not checkboxes or a duplicate tracker. Do not manufacture urgency or force a work item into Personal mode.
 
+In Personal or All mode, if a chosen focus is a shareable personal software project, include at most one optional noticing cue there: “If you compare two approaches, notice which constraint decides it.” Keep it inside the existing focus, not a fourth priority. Skip it for work, private life, or rest. A plan is not evidence for a tweet; do not draft one here.
+
 ### Checking in
 
 Offer a couple of grounded reflections: something overlooked, a questionable assumption, a tradeoff,
