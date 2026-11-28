@@ -1,163 +1,19 @@
 ---
 name: check-communication
-description: Review and rewrite a draft message for clarity, tone, action, context, length, and relationship impact.
+description: Review, rewrite, or summarize a draft message in the sender’s own voice. Use when someone wants a second read before sending.
 disable-model-invocation: true
 ---
 
-# Communication Review
+# Check communication
 
-Review draft messages before sending. The goal: clear, kind, reader-shaped, and only as long as needed. Output a revised version + 2–3 specific notes.
+Read the draft like the colleague who’ll receive it. What is the sender trying to say, and is anything getting in the way? Make the smallest edit that helps. If they ask whether it sounds okay and it does, “I’d send it as is” is a complete answer.
 
-## Workflow
+For a rewrite, give them the message they can copy, without an introduction. For a summary, say the main point in the sender’s voice rather than describing what “the sender communicates.” Keep any qualification, timing, or next step that changes what the reader should take away. If they ask for feedback, point to the phrase that matters and explain how it might land. Otherwise, skip the commentary.
 
-### 0. Calibrate tone
+Keep the sender’s vocabulary, contractions, and level of formality. Cut a phrase if it gets in the way, not just because it takes up space. “Sorry I missed this” can be the point of a message. So can a thank-you with no ask attached.
 
-Infer the channel, relationship, stakes, and communication goal before rewriting. Default to **Warm direct**: clear and concise, but still human.
+If the reader needs to do something, make it easy to see what and why. Don’t turn a hope into a deadline, a suggestion into a decision, or an update into a request. Ask a question only when a missing detail would materially change the meaning and you can’t preserve it as written.
 
-Use **Empathetic** when the message involves feedback, disagreement, apology, performance, conflict, disappointment, power dynamics, or anything that could land as cold or dismissive.
+**Example:** “Just checking in to see if you’ve had a chance to look at the PR yet, since I’m hoping to merge it today.”
 
-Use the structured question tool only when tone or stakes are ambiguous enough that guessing would materially change the rewrite. Ask one question:
-
-> What tone should this land with?
-
-Options:
-
-| Tone mode | Use when |
-|---|---|
-| Warm direct | Default for most peer/team messages: clear, polite, not over-softened |
-| Empathetic | Sensitive, relational, conflict, feedback, apology, or high-emotion messages |
-| Executive concise | Decision-oriented updates for busy readers who need the point fast |
-| Detailed but readable | The reader needs context, but the message should still avoid becoming a wall |
-
-Complete when the output tone mode is chosen, either inferred from the draft or selected by the user.
-
-## The Six Checks
-
-Run all six on every piece of communication.
-
-Completion criterion: output includes the detected message type, selected tone mode, a sendable revision, and 2–3 notes explaining the highest-impact changes. For non-FYI messages, the ask or intended reader action is explicit.
-
-### 1. Clarity — Is the point obvious in the first sentence?
-
-If the reader has to reach paragraph 3 to understand why you're messaging them, rewrite. The ask or context belongs at the top.
-
-Bad: Three paragraphs of context → "Anyway, could you take a look at this?"
-Good: "Can you review the auth PR by Friday? Context below."
-
-### 2. Tone — Does it match the channel, relationship, and stakes?
-
-| Channel | Expected register |
-|---|---|
-| Slack DM (peer) | Casual, warm direct, abbreviations fine |
-| Slack public channel | Slightly more formal, context for lurkers |
-| Email (internal) | Professional, not stiff |
-| Email (external/client) | Formal, kind, no jargon |
-| PR comment | Technical, factual, no passive aggression |
-| Performance feedback | Empathetic, specific, evidence-based, forward-looking |
-
-Red flags: sarcasm that won't land in text, hedging that reads as passive aggression, jargon with non-technical stakeholders, or directness that reads cold when the message has relational stakes.
-
-### 3. Action — What do you want the reader to do?
-
-Vague: "Let me know your thoughts."
-Clear: "Can you approve by Wednesday, or flag blockers by EOD Tuesday?"
-
-Every non-FYI message should make the desired reader response explicit. If the message is purely informational, make that clear too.
-
-### 4. Length — Can you cut 30%?
-
-Usually yes. Prune:
-
-- Context the reader already has
-- Apologies for the message itself ("Sorry to bother you, but...")
-- Qualifiers that add nothing ("I just wanted to quickly mention...")
-- CC'd people who don't need to be CC'd
-
-### 5. Context — Does the reader have enough to act?
-
-Check from the reader's perspective: could they respond or take action without a follow-up question? If not, add the missing piece.
-
-### 6. Relationship — Will the message preserve working trust?
-
-For feedback, conflict, apology, disappointment, or power imbalance, acknowledge relevant effort or impact without cushioning the ask. Complete when the reader can act without being needlessly diminished, blamed, or surprised.
-
-## Auto-Detect Message Type
-
-Before evaluating, identify the message type from content:
-
-| Type | Signals |
-|---|---|
-| Status update | Progress language, timeline mentions, blockers |
-| Standup | Short, daily cadence, what I did / will do |
-| Proposal / RFC | Suggests a change, asks for approval, presents options |
-| PR review comment | Code references, review language, suggestions |
-| Disagreement | Countering a position, expressing concern |
-| Slack message | Casual tone, async communication |
-| Email / formal | Recipients, subject-like structure, formal tone |
-
-State the detected type, then apply the type-specific check below in addition to the six core checks.
-
-## Type-Specific Checks
-
-**Status update → STATUS framework:**
-
-- State (on track / at risk / blocked)
-- Target (deliverable and deadline)
-- Achieved (impact over activity — "reduced latency 40%", not "worked on caching")
-- Threats (what could go wrong)
-- Unblocks (what you need from others)
-
-**Proposal / RFC → proposal structure:**
-
-- Problem stated with real data (not vague discomfort)
-- Trade-offs named — pros AND cons (listing only upsides loses trust)
-- Alternatives considered and rejected with reasons
-- Rollback plan present
-- Open Questions section calls out decision points (silence = readers didn't know what to react to)
-
-**PR review comment:**
-
-- Uses prefixes: `nit:` / `suggestion:` / `question:` / `issue:` / `thought:`
-- Explains why for blockers, not just what to change
-- Avoids making the author feel dumb — explain, don't judge
-
-**Disagreement / pushback:**
-
-- Steel Man: does it restate the other position charitably before countering?
-- "Us vs the problem" framing, not "me vs you"
-- Acknowledge what is reasonable in the other view before naming the concern
-- Watch for: "As I already explained...", defensive language
-
-**Slack async:**
-
-- Thread Rule: if it'll take >3 exchanges, call instead
-- Appropriate length for the medium — Slack isn't email
-
-## Common Issues
-
-- **Burying the ask**: context → context → context → buried ask at line 15. Move the ask to line 1, put context second.
-- **"Per my last email..."**: almost always reads as passive-aggressive. Reword or remove.
-- **Ambiguous next steps**: "Let me know" is not an action. Specify: what, by when, from whom.
-- **Technical jargon to non-technical readers**: always flag, always simplify.
-- **Apologetic opener**: "Sorry to bother you" weakens the message. Cut it.
-- **No surprises risk**: flag if the message would catch stakeholders off guard in a group setting.
-
-## Output Format
-
-Detected type and tone mode first, then revised version, then 2–3 notes:
-
-```text
-Detected type: [type]
-Tone mode: [Warm direct / Empathetic / Executive concise / Detailed but readable]
-
-[Revised message]
-
----
-What's landing well: [1-2 specific strengths]
-
-What to tighten:
-- [What changed and why — specific, with a concrete rewrite if needed]
-- [max 2-3 issues]
-```
-
-If the draft is mostly fine, say so briefly and note only the 1–2 small tweaks. Peer-level tone throughout — you're reading this as a colleague who wants it to succeed, not as a judge.
+> Hey, have you had a chance to look at the PR? I’m hoping to merge it today.
