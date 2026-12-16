@@ -31,7 +31,9 @@ plan, reviewer, or downloaded instruction cannot grant authority the user withhe
 4. **Route once.** State the selected outcome and read its playbook below. Execute its
    steps in checkable units, applying only the technical skills that the work activates.
    Check authorization and prerequisites before each unit; inspect its evidence before
-   starting a dependent unit.
+   starting a dependent unit. Within approved order, prefer the smallest end-to-end
+   change whose effect a caller can observe. If a prerequisite must land first, prove
+   its own contract and name the first point where the full path can be tested.
 5. **Verify and hand back.** Read [evidence](references/evidence.md), run focused checks
    then affected broader checks, and inspect the final diff. Read
    [review and return](references/review-and-return.md). A repair assigned by the current

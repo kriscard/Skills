@@ -11,7 +11,9 @@
    Describe non-obvious contracts before their bodies; keep the increment a complete
    current capability rather than a speculative framework.
 3. Compose `test` for behavioral coverage. Establish the focused baseline, then implement
-   one coherent unit with its acceptance checks. Use red-before-green when TDD is required
+   one coherent unit with its acceptance checks. Follow one representative user action
+   through the layers it actually needs before widening coverage. Compare the same
+   action before and after, including the relevant failure or recovery path. Use red-before-green when TDD is required
    or a cheap regression seam exists; do not impose a new runner or test philosophy.
 4. Run focused evidence, inspect expected failures and edge behavior, then affected broader
    tests/static checks. If acceptance depends on runtime wiring, exercise that safe real

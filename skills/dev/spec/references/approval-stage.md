@@ -97,7 +97,9 @@ Report:
 - the three canonical file paths;
 - the approval method;
 - any supporting artifacts and approved exceptions;
-- that implementation has not started.
+- that implementation has not started. A separate implementation request is required.
+  Before edits the implementer must recheck current hashes, stage decision identities
+  and the R → D → T → V links in both directions.
 
 Stop without modifying application code, running implementation tasks, committing, pushing, closing tickets, or creating branches.
 

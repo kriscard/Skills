@@ -45,6 +45,13 @@ Capture the resulting base/head or complete snapshot, including relevant context
 old findings/checks. Re-review repaired code and impacted callers against accepted correction criteria
 and regression risks within the round limit. Failed or drifting work does not advance on an old pass.
 
+Carry finding IDs across rounds. Record resolved, outstanding and newly introduced issues
+separately. Reopen a resolved finding only for changed relevant behavior, contradictory
+evidence or an explicit request; cite the reason. Recheck affected callers, not settled
+preferences. Report genuinely new risks even in the final round. If an objection repeats
+without new evidence, name the unresolved decision or missing check instead of spending
+another round on the same argument. Never carry a pass to a new revision without rechecking.
+
 ## 5. Fresh verification
 
 Use a fresh verifier distinct from the author **and from reviewers who proposed fixes**. Supply final

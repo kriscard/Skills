@@ -25,10 +25,27 @@
    Re-read revision identity before claiming readiness. Rebase, amend, changed base/lower stack
    layer, changed evidence set or post-check edits make the old verdict stale. Retain history
    and rerun affected evidence; never transfer a verdict because a diff looks similar.
+6. Compare the observed change with the baseline where available. Check whether new
+   tests would fail for the original defect or a plausible incorrect result, not merely
+   mirror the implementation. Prefer a reproducible check over an agent assessment.
+   If proof is missing, say why. A passing suite cannot establish a production outcome.
 
 ## Completion report
 
-Return to the user or assigned coordinator:
+Lead with status, what changed for the user or caller, what was actually verified and
+the most important gap or decision. For a repair, use the coordinator's return contract.
+Keep small changes short. Put detailed receipts after the conclusion.
+
+When an outcome or guardrail was specified, distinguish what passed now from what needs
+additional verification or observation after release. Name the existing signal and
+comparison, or note a missing baseline. Never invent thresholds, add instrumentation,
+access production or deploy without authority. A future observation is not a failed
+local check; a required but missing acceptance check is not a pass.
+
+If the same friction recurs, cite the repeated failure and suggest one durable fix
+(test, fixture, rule or tool) as optional follow-up. Do not expand scope to build it.
+
+Retain the following evidence:
 
 - Outcome and scope, changed paths, actual revision/snapshot and comparison base.
 - Accepted requirements/design/task/evidence IDs when supplied; unresolved decisions.
