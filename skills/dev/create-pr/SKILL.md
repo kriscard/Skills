@@ -28,8 +28,10 @@ A draft description is not a GitHub Draft PR.
 
 ## Shared boundaries
 
-- Keep one coherent change and preserve unrelated work. Follow applicable repository instructions,
-  PR templates and required disclosure. Resolve scope or target ambiguity before publishing.
+- Group by reviewer decision: keep a behavior change, its tests and necessary migration together.
+  If independently shippable work obscures the review, propose a split before publishing; don't
+  rewrite history or hide included changes in the description. Follow repository policy, templates
+  and required disclosure. Resolve scope or target ambiguity before publishing.
 - Carry forward explicit action grants. Ask once for missing authority, not again at every step.
   Creating a PR does not authorize arbitrary staging, commits, pushes, forks, history rewrites,
   permission changes or uploads. Never merge, auto-merge, close tickets or clean up by default.

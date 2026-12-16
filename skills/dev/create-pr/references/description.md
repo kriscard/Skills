@@ -16,8 +16,15 @@ be two paragraphs and a test note. Prefer an explanation followed by verificatio
 3. **Bound the claim.** State affected behavior and important unchanged paths. Admit remaining
    races, unsupported cases, known failures and unknowns plainly. An experiment should say whether
    it is intended to merge; fixing one case is not fixing the whole system.
-4. **Show useful evidence.** Say what the regression test catches, the manual check observed or
-   the benchmark measured—not merely that commands are green.
+4. **Pair the main risk with proof.** Name the failure a reviewer should watch for and the
+   observation that would catch it. If the check is missing, give the smallest useful next check.
+   No separate risk section is needed for a routine change.
+
+For example, when supported by the diff and results:
+
+> Retrying a timed-out upload used to create a second attachment. Retries now reuse the upload ID.
+> The retry test simulated a lost response and found one attachment after two attempts. Concurrent
+> retries from separate tabs weren't tested.
 
 Use direct, conversational technical prose, concrete verbs and consistent names. Keep connective
 explanation; concise is not cryptic. Short paragraphs suit reasoning, bullets suit independent causes
@@ -35,9 +42,9 @@ Use `deslopify` only if filler needs a separate pass and its invocation policy p
 - State actual check results separately from planned, pending, failed, skipped or blocked checks.
   Keep relevant commands/safe artifact links reproducible, but do not paste routine logs. An added
   test is not proof it ran; a screenshot is not proof of keyboard behavior or server authorization.
-- Use current exact-revision receipts. Attribute supplied results rather than claiming to have run
-  them. Disclose important failures and why a classification is supported; do not invent CI success
-  or call a failure expected/unrelated without evidence.
+- Match results to what ran: a local tree with extra edits, the PR head, or a test merge against
+  a particular base. A green merge run before the base moved doesn't prove the new combination.
+  Attribute supplied results. Disclose important failures; don't call them unrelated without proof.
 - Performance claims need the baseline, workload/environment, metric, sample method and meaningful
   uncertainty/no-change cases. Separate a proposed mechanism from a measured result; never invent
   numbers or borrow another PR's results.
