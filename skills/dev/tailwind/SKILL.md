@@ -68,9 +68,13 @@ named owner and observable failure condition.
 | 2 — High | Build integration, production output, missing utilities, stale CSS, monorepos, or generated-CSS diagnosis | `references/build-and-debug.md` |
 | 2 — Conditional | Existing v3 or mixed projects, migrations, changed defaults, legacy config/plugins, or browser compatibility | `references/compatibility-and-migration.md` |
 
-### 4. Implement and prove the outcome
+### 4. Implement or review
 
-Make the smallest change that follows the installed stack. Run the owning build and
+For review or diagnosis, stay read-only unless fixes were requested. For missing styles,
+trace a class from source through generated CSS to the loaded rule and cascade. Report
+the first broken link or missing evidence; do not change config to test a theory.
+
+For implementation, make the smallest compatible change. Run the owning build and
 inspect generated CSS for expected selectors/declarations and negative controls. For
 component examples, typecheck public props and test finite/runtime decisions through
 their public surface. When authoring tests, load `test` and follow the repository's
@@ -80,8 +84,8 @@ Generated CSS proves compilation, not layout, keyboard behavior, contrast, focus
 management, assistive-technology behavior, or first-paint theming. Verify those through
 the owning frontend workflow when they are part of the task.
 
-**Complete when:** the requested behavior is generated and loaded, failure controls
-behave as expected, repository checks pass, and unexecuted browser behavior is explicit.
+**Complete when:** the change passes applicable build and failure checks or the review
+identifies what the evidence supports. State what remains unverified in the browser.
 
 ## Completion gate
 

@@ -31,10 +31,11 @@ event handler. Keep those loading states in the owning data or interaction path.
 
 ## Transitions and deferred values
 
-Use a transition when an update may suspend or perform expensive non-urgent rendering
-while urgent input should remain responsive. Use a deferred value when consumers may lag
-behind a rapidly changing value. Preserve visible previous content when that better
-communicates continuity than replacing it with a fallback.
+Keep the state controlling a text input synchronous. [Transition](https://react.dev/reference/react/useTransition)
+non-urgent results or [defer the consumer’s value](https://react.dev/reference/react/useDeferredValue)
+when old results may remain visible. Indicate which query the results reflect. Deferral
+is not request debouncing; neither API guarantees network response order. Test typing A
+then B with A resolving last: guard stale errors and loading flags as well as results.
 
 ## Optimistic and pending behavior
 
@@ -50,10 +51,11 @@ purposes.
 ## Errors and recovery
 
 Place an error boundary around rendering or suspension work that can fail and recover
-independently. Error boundaries do not catch ordinary event-handler failures or arbitrary
-asynchronous callbacks; keep request and mutation failures in the owning action or data
-state. Keep input or draft state when a recoverable action rejects it. Define retry,
-reset, and navigation behavior rather than stopping at an error message.
+independently. [Error boundaries](https://react.dev/reference/react/Component) do not catch
+ordinary event-handler failures or arbitrary async callbacks. Distinguish errors thrown
+inside React Actions from expected validation or request failures handled as data. Keep
+drafts outside any subtree discarded on failure. A retry must renew the failed resource
+where needed, not just remount a boundary around the same rejected promise.
 
 ## Completion criterion
 

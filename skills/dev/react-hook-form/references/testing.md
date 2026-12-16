@@ -9,7 +9,8 @@ Prefer behavioral tests with Testing Library/user-event:
 - assert invalid submission does not call the mutation;
 - assert field and root server errors remain visible while entered values survive;
 - assert duplicate submission is prevented;
-- assert reset/baseline behavior after success;
+- verify the saved baseline; where editing continues, resolve save A after edit B and check B stays dirty;
+- simulate a failed refresh after success and verify recovery does not resubmit;
 - assert conditional preserve/clear/omit policy;
 - assert field-array add, remove, and reorder preserve row identity;
 - assert wizard cross-step dependencies invalidate prior completion and block final submission.

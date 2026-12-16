@@ -23,8 +23,11 @@ keyboard behavior as one contract.
 
 - Every interactive control is reachable and operable without a pointer.
 - Focus remains visible.
-- Opening overlays moves focus intentionally; closing restores it to the trigger.
-- Focus is not trapped outside a modal or lost after dynamic updates.
+- A [modal dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) moves focus
+  inside, keeps Tab and Shift+Tab within it, and makes the background inert. On close,
+  restore the trigger or a logical next target if it disappeared (e.g. after deletion).
+- A [tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/) does not take focus.
+  Do not apply modal focus traps to non-modal surfaces.
 - Escape and arrow-key behavior follows the established primitive or platform pattern.
 
 ## Dynamic states
@@ -32,14 +35,15 @@ keyboard behavior as one contract.
 - Loading and pending behavior communicates what is happening without removing the
   user's place unexpectedly.
 - Errors are visible, associated with their source, and recoverable.
-- Important asynchronous updates are announced when visual context alone is
-  insufficient.
+- For non-urgent [status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html),
+  update an existing `role="status"` region without moving focus. Avoid announcing the
+  same error through both a live region and a focused summary.
 - Disabled controls remain understandable; pending actions prevent accidental duplicate
   submission.
 
 ## Verification
 
-Exercise the primary flow with keyboard navigation and inspect its semantic tree. When
-browser access is available, invoke `agent-browser` for interaction and evidence. A
+Exercise the primary flow and recovery by keyboard and inspect the semantic tree.
+Distinguish inspected relationships from announcements heard with a screen reader. A
 basic pass is complete when controls have correct semantics and names, focus follows the
 workflow, keyboard operation succeeds, and errors or status changes are perceivable.

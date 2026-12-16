@@ -29,12 +29,14 @@
 - Dynamic resolver context is supplied through `useForm({ context })`.
 - Cross-field and transformed schema types distinguish input and output when necessary.
 - Server field failures map to fields; form-wide failures have a visible surface.
-- Async submit failures are caught or intentionally delegated to an error boundary with usable UX.
+- Ordinary async `handleSubmit` failures are caught; a React error boundary alone does not catch
+  rejected event handlers. Verify the actual failure path; a proposed correction
+  must expose the error, retain the draft and allow a safe retry.
 - Client validation is repeated authoritatively on the server.
 
 ## Accessibility
 
-- Labels target real control IDs.
+- The interactive element has a programmatic label; implicit labels need no matching ID.
 - Descriptions and errors are associated through `aria-describedby` or an equivalent accessible
   relationship.
 - `aria-invalid` is on the interactive control/trigger rather than styling-only wrappers.
@@ -49,14 +51,13 @@
 - `useWatch`, `useFormState`, and context subscriptions occur near their consumers.
 - Snapshot reads use `getValues` rather than a render subscription.
 - Non-render effects use `subscribe` where supported instead of forcing React renders.
-- The whole `useForm` return is not used as an unstable effect dependency; depend on the required
-  stable method.
+- Effect dependencies match the methods used and their actual identity behavior on this version.
 - Memoization/extraction advice follows a demonstrated rerender path rather than a blanket rule.
 
 ## Field arrays
 
 - Rows use RHF-generated stable identity appropriate to the installed major version.
-- Array operations receive complete objects and are not stacked into ambiguous structural updates.
+- Object rows receive complete values; structural updates are not stacked ambiguously.
 - One `useFieldArray` instance owns each name; names are stable.
 - `update` remount behavior does not discard local UI state.
 - Row errors and collection-root errors both render.
@@ -77,7 +78,7 @@
 
 - Duplicate submission is blocked while the mutation is pending.
 - Failure preserves entered values and provides recovery.
-- Cache invalidation/refetch sequencing cannot reset to stale data.
+- A failed refresh after a saved write cannot cause a duplicate write or reset to stale data.
 - Success reset behavior matches visible-value intent.
 - Baseline advancement is compatible with the installed RHF version and does not clobber edits made
   during an async save.

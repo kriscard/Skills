@@ -32,7 +32,8 @@ Follow an existing project abstraction only after confirming it preserves these 
 
 Every field has:
 
-1. a stable control `id` and matching label `htmlFor`;
+1. a programmatic label (e.g. matching `htmlFor`/`id`, wrapping label, or `aria-labelledby`
+   for a custom trigger);
 2. `aria-invalid={fieldState.invalid}` on the interactive control or trigger;
 3. description and error IDs connected through `aria-describedby`;
 4. an error message rendered near the field and announced appropriately;

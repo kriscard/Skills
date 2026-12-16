@@ -5,8 +5,7 @@
 # Browser Resilience
 
 Define the complete user workflow before polishing its happy path. The frontend skill
-owns the expected browser behavior; use `agent-browser` to exercise and capture that
-behavior when browser access is available.
+owns expected behavior; use available browser tooling for evidence.
 
 ## State matrix
 
@@ -22,8 +21,9 @@ For each asynchronous or destructive workflow, account for applicable states:
 - stale data or interrupted connectivity.
 
 Use one clear feedback mechanism for one event. Preserve user input when a recoverable
-submission fails. Prevent duplicate writes while keeping cancellation or navigation
-behavior understandable.
+submission fails. Distinguish rejection from an unknown write outcome (e.g. timeout
+after sending). Check status or use an existing idempotent retry contract rather than
+inviting a duplicate write. If only refresh failed after success, retry the read.
 
 ## Input and motion
 
@@ -42,11 +42,11 @@ behavior understandable.
 - Prefer progressive enhancement when the core workflow can work without an optional
   capability.
 
-## Verification with agent-browser
+## Verification
 
-Invoke the installed `agent-browser` skill rather than copying its command reference.
-Verify the primary path and at least one failure or recovery path. Capture only evidence
-that bears on the task: semantic state, console/page errors, screenshot, trace, or video.
+Using a safe fixture, exercise the primary path and a reachable failure through recovery.
+Check retained input, focus, status, and the resulting data, not just the toast. Capture
+only relevant semantic state, console/page errors, screenshots, or traces.
 
 **Complete when:** the state matrix is accounted for, relevant input modes work, browser
 resources are cleaned up, optional APIs fail safely, and observed behavior matches the

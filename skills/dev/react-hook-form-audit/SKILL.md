@@ -41,23 +41,24 @@ Completion: each submitted value can be traced from initialization through seria
 
 ### 3. Run the checks
 
-Read `references/checks.md` completely. Load the bundled mirror of the build skill's canonical
-branch reference when the audited form uses that branch:
+Read `references/checks.md` once. Load only matching local mirrors as review criteria, not edit instructions:
 
-- `references/server-data-and-lifecycle.md`
-- `references/adapters-and-accessibility.md`
-- `references/wizards-and-conditionals.md`
-- `references/field-arrays.md`
-- `references/version-8.md`
-- `references/actions-boundary.md`
+| Priority | Load when | Reference |
+| --- | --- | --- |
+| 1 — High | Fetched defaults, refresh, remote submission, reset or dirty baseline | `references/server-data-and-lifecycle.md` |
+| 1 — High | Widget adaptation, focus, labels or errors | `references/adapters-and-accessibility.md` |
+| 1 — High | Steps, conditional validation or hidden values | `references/wizards-and-conditionals.md` |
+| 1 — High | Dynamic rows or `useFieldArray` | `references/field-arrays.md` |
+| 2 — Conditional | Installed v8 or proposed v8 migration | `references/version-8.md` |
+| 2 — Conditional | React Actions or Next.js Server Actions | `references/actions-boundary.md` |
 
 Completion: every applicable check and branch rule was evaluated against every in-scope form.
 
 ### 4. Validate findings
 
-Use source and types to distinguish a defect from a heuristic smell. Run the project's TypeScript
-typecheck; do not modify source to make it pass. Tests are optional—run focused existing tests when
-they can prove or disprove a suspected behavior. Prefer silence over speculative findings.
+Use source and types to distinguish a defect from a heuristic smell. Run the project's typecheck
+and relevant existing tests only when permitted and read-only; report skipped checks and why.
+Prefer silence over speculative findings.
 
 Completion: each reported finding has a concrete consequence, file and line, smallest safe
 direction, and confidence; unrelated typecheck failures are separated.

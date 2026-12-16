@@ -27,8 +27,9 @@ a client-only renderer are actually available. Use project or current primary do
 version-sensitive mechanics.
 
 When the task depends on Next.js routes, Cache Components, Server Actions, App Router
-file conventions, or framework caching, load `nextjs-app-architecture` instead of
-restating those mechanics here.
+file conventions, or framework caching, use `nextjs-app-architecture` if available or
+the installed framework’s documentation. For RHF-specific work use `react-hook-form`
+to implement or `react-hook-form-audit` to diagnose; do not assume RHF for plain forms.
 
 **Complete when:** React capabilities and framework ownership are known.
 
@@ -88,10 +89,11 @@ and verification uses the same signal.
 
 - **Build:** implement the smallest coherent React change and run project checks.
 - **Recommend:** explain the ownership and composition trade-off and choose a default.
-- **Audit:** report evidence-backed findings without duplicating general PR review.
+- **Audit:** stay read-only unless fixes were requested. Trace the failing interaction
+  to source or runtime evidence and explain the smallest safe correction.
 
-**Complete when:** behavior is verified, relevant tests and checks pass, and unresolved
-framework or browser behavior is explicit.
+**Complete when:** the requested change or analysis is delivered, with checks run and
+unverified framework or browser behavior explicit.
 
 ## References
 

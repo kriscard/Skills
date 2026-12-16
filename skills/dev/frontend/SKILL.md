@@ -4,8 +4,8 @@ description: >-
   Frontend engineering for browser-facing applications: component and browser
   contracts, semantic accessibility, UI systems, responsive behavior, security,
   resilient user states, and feature ownership. Use when building or auditing
-  frontend contracts, styling infrastructure, browser integrations, or file
-  organization. Use typescript for language-wide modeling, narrowing, generics,
+  frontend contracts, styling infrastructure, browser integrations, file
+  organization, or reviewing a delivered product journey against user goals. Use typescript for language-wide modeling, narrowing, generics,
   assertions, and runtime type evidence; use react for React composition, state,
   effects, Suspense, and rendering; use nextjs-app-architecture for Next.js-specific
   mechanics.
@@ -71,20 +71,22 @@ or current primary documentation after the version is known.
 Language-wide TypeScript modeling, narrowing, generics, assertions, compiler contracts,
 and generic runtime-boundary mechanics belong to the `typescript` skill. React
 component behavior, state ownership, Effects, Suspense, and rendering belong to the
-`react` skill. Next.js route, cache, Server Action, and App Router architecture belong
-to `nextjs-app-architecture`.
+`react` skill. For Next.js architecture use `nextjs-app-architecture` when available or
+version-matched framework docs. Use `tailwind` for utility generation and build mechanics,
+not to decide interaction or layout policy.
 
 ### 5. Implement or report
 
 - **Build:** make the smallest coherent change and follow repository validation.
 - **Recommend:** compare viable choices against the current stack and demonstrated
   constraints; state a preferred path.
-- **Audit:** report only evidence-backed findings, ordered by user impact and risk.
+- **Audit:** stay read-only unless fixes were requested. Report evidence-backed
+  findings in user-impact order, including the affected step and recovery cost.
 
-For browser-visible work, invoke the installed `agent-browser` skill to exercise the
-flow and capture relevant semantic state, console/page errors, screenshots, or traces.
-The frontend skill defines the expected behavior; `agent-browser` performs the browser
-interaction.
+For browser-visible work, use the project’s harness or an installed, model-invocable
+`agent-browser` only on a safe, authorized test surface. Trace the primary path and a relevant failure
+through recovery. If unavailable, report what remains unverified; markup and screenshots
+alone do not prove keyboard or assistive-technology behavior.
 
 **Complete when:** the requested artifact exists, applicable checks pass, and any
 unverified behavior or residual risk is explicit.
@@ -93,6 +95,7 @@ unverified behavior or residual risk is explicit.
 
 | Priority | Load when | Reference |
 |---|---|---|
+| 1 — High | Product review of a delivered journey, friction or recovery against the user's goal | `references/product-review.md` |
 | 1 — Critical | XSS, unsafe HTML or URLs, auth storage, CSP, CORS, third-party scripts, browser trust concerns | `references/security.md` |
 | 1 — High | Component props, native or component wrappers, DOM events, refs, children, or frontend-specific typed surfaces | `references/typescript.md` |
 | 1 — High | Browser forms, URL/search input, storage, `postMessage`, client feedback, or browser-side boundary placement | `references/runtime-validation.md` |

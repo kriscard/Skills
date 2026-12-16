@@ -16,7 +16,8 @@ provide explicit conflict handling for long-lived/collaborative edits.
 ### Reactive values
 
 Use reactive `values` only with an explicit reset/keep-dirty policy. Incoming values can overwrite
-local edits; inspect installed RHF behavior and configure `resetOptions` deliberately.
+local edits. With `resetOptions.keepDirtyValues`, subscribe to `dirtyFields` and verify untouched
+fields refresh. `keepDirty` alone retains dirty state, not the edited values.
 
 ### Derived server/client state
 
@@ -34,10 +35,10 @@ input representation, and hidden branches to an explicit serialization policy.
 
 - Wrap async transport work in `try/catch`; `handleSubmit` does not swallow callback errors.
 - Put field failures on their field path and form-wide failures on `root.*`.
-- Keep edits intact after failure and expose a retry path.
-- Disable duplicate submission using RHF or mutation pending state.
-- For cache-backed data, await successful mutation and required invalidation before resetting to
-  refreshed server data.
+- Keep edits on rejection. Return or await the mutation so pending state spans the write; block
+  duplicate submits. If the outcome is unknown, reconcile before retrying a non-idempotent write.
+- Distinguish a failed write from a failed refresh after a confirmed save. Retry the read, not the
+  write. Use the canonical saved snapshot for the same record; ignore superseded responses.
 - Dirty-only payloads require PATCH semantics and nested extraction. They reduce overwrite surface;
   they do not resolve concurrent edits. Use a version, revision, or ETag when conflicts matter.
 
@@ -48,11 +49,11 @@ input representation, and hidden branches to an explicit serialization policy.
 - Initial defaults establish the first baseline.
 - Whole-form `reset(values)` replaces current values and baseline; use it only when visible values
   should be replaced.
-- In v8, use `resetDefaultValues(savedValues)` when installed types expose it and only the baseline
-  should advance.
-- In v7, choose deliberately: reset after a save only when replacing current values is safe, or keep
-  an application-level saved snapshot when edits may continue during the request. Hide this version
-  difference behind a small baseline adapter when the project supports both.
+- `resetDefaultValues(savedValues)` is available from v7.77.0, not exclusive to v8. Where exposed,
+  it recomputes dirtiness without replacing current values. If A saves while the user types B,
+  advance the baseline to saved A, not `getValues()`; B must remain visible and dirty.
+- Without that API, retain a separate saved snapshot or explicitly reconcile later edits before
+  resetting. Verify any server normalization and edits made in flight.
 
 Source: [useForm](https://react-hook-form.com/docs/useform),
 [handleSubmit](https://react-hook-form.com/docs/useform/handlesubmit),

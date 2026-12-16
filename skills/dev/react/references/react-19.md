@@ -16,20 +16,24 @@ requirements when shared packages still target older React versions.
 
 ## Refs and context
 
-React 19 permits refs as ordinary component props. Expose a ref only when the caller
+React 19 permits refs as props on function components. Expose a ref only when the caller
 needs DOM or imperative access; derive wrapper props with the appropriate ref-aware
 utility. Existing `forwardRef` code can remain until a deliberate migration is useful.
 
-`use` can read supported resources and Context and has different control-flow rules from
-ordinary Hooks. Apply it only where the detected renderer and framework support the
-resource being read.
+[`use`](https://react.dev/reference/react/use) can read Context or a stable promise in a
+component or Hook, including in conditions and loops. Do not create a fresh promise on
+every client render or wrap `use` in `try/catch`; use Suspense and an error boundary.
 
 ## Actions and optimistic state
 
-Action-oriented APIs can coordinate pending, error, submitted, and optimistic state.
-Keep the action contract with the owner of the mutation. Preserve submitted values when
-validation rejects them, prevent duplicate work, and define rollback or recovery for
-optimistic behavior.
+- A function [`<form action>`](https://react.dev/reference/react-dom/components/form)
+  resets uncontrolled fields on fulfillment, even when the result contains validation
+  errors. Preserve safe draft values explicitly and test correction and resubmission.
+- Pass a [`useActionState`](https://react.dev/reference/react/useActionState) dispatcher
+  to `<form action>` or wrap manual dispatch in `startTransition`. For direct async
+  [transitions](https://react.dev/reference/react/useTransition), wrap post-`await` updates
+  in another `startTransition` when they must be non-urgent. Prevent duplicate writes
+  and define optimistic rollback.
 
 Framework Server Actions or Server Functions are transport and security boundaries owned
 by the framework skill. Authentication, authorization, validation, and deployment

@@ -75,9 +75,10 @@ scanned. Change these illustrative paths to match the real stylesheet and packag
 layout; do not prescribe this workspace shape to another project.
 
 Use `source("...")` on the Tailwind import when the automatic detection base itself is
-wrong. Use `@source` to add a specific ignored or external path. Keep safelisting as a
-bounded fallback for classes that cannot live in detectable source, not a substitute
-for registering their owner.
+wrong. Use `@source` to add a specific ignored or external path. For finite classes that
+cannot live in detectable source, [v4.1 introduced](https://tailwindcss.com/blog/tailwindcss-v4-1)
+`@source inline("underline");`. Do not assume this works in v4.0 or use it instead of
+registering the owning package.
 
 **Generated-CSS diagnosis:**
 
