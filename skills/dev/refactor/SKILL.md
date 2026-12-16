@@ -9,71 +9,60 @@ description: >-
 
 # Refactor
 
-Make the smallest structural change that produces a specific improvement while preserving the
-code's observable contract.
+Make the smallest structural change that makes a specific task easier without
+changing observable behavior. Do not mix in bug fixes, dependency changes, public
+API changes, or architectural decisions; surface them separately for approval.
 
-## Process
+## 1. Define the target and contract
 
-### 1. Define the contract and target
+Read project guidance, the implementation, callers, and nearby tests. Name the
+friction: which rule is hard to change, which path is difficult to follow, or
+which name misleads? Compare leaving it alone with the smallest local fix.
+If the change would cost more review, migration, or ongoing coordination than it
+saves, explain why and recommend no change rather than manufacturing an abstraction.
 
-Read applicable project guidance, the target code, its callers, and nearby tests. Name one
-structural target, such as duplicated decisions, nested control flow, mixed responsibilities,
-unclear ownership, or misleading names. Record the behavior that must remain stable: public APIs,
-outputs, side effects, error behavior, ordering, and any performance-sensitive invariant.
+Record what must stay stable: inputs and outputs, public APIs, errors, side
+effects and their order, and any timing or performance guarantees. Resolve
+ambiguities with the user or exclude that path from the change.
 
-Completion: the target improvement is checkable, the preserved contract is explicit, and affected
-callers are accounted for.
+## 2. Establish a baseline
 
-### 2. Establish preservation evidence
+Run the narrowest checks that exercise the contract **before editing**. Where
+coverage is thin, add a characterization test or record a repeatable observation
+through the caller's interface. Include the edge or failure case most likely to
+break. For example, before flattening a retry loop, check the returned error and
+whether a partial failure produces a duplicate write, not the private helper calls.
 
-Run the narrowest existing checks that exercise the contract. When coverage is missing, add or
-record a focused characterization check for the behavior at risk. Resolve ambiguous behavior with
-the user before changing it. Treat a discovered bug, API change, dependency change, or architectural
-choice as separate work requiring approval.
+Record existing failures. If a material behavior cannot be checked, narrow the
+edit to what can be verified or pause and explain the gap. Do not treat a typecheck
+as proof of runtime equivalence.
 
-Completion: the baseline result is captured, every behavior at risk has a repeatable check or a
-reported coverage gap, and ambiguities are resolved or excluded from scope.
+## 3. Simplify in small, checkable steps
 
-### 3. Apply one coherent simplification
+Follow local conventions and preserve ownership and trust boundaries. Recheck
+risky steps before stacking more changes. Keep every edit tied to the target.
 
-Keep the change centered on the named structural target. Choose only the techniques it needs:
+- Prefer deleting unnecessary indirection or flattening local flow to adding a
+  layer. Before deleting apparently dead code, check supported exports, dynamic
+  lookup, registration, generated references, and side effects. No direct imports
+  does not prove disuse. Leave uncertain paths intact.
+- Extract a shared rule only when it has one owner and reason to change. Similar
+  code with independent policies may be cheaper to maintain separately. Use
+  `codebase-design` for questions about module responsibility or representation.
+- If every proposed name is broad, conditional, or narrates the implementation,
+  inspect for mixed responsibilities, an ambiguous representation, or the wrong
+  owner. Reshape only when that diagnosis supports a clearer concept within scope.
+  Naming difficulty is not an automatic split rule or suffix ban. Respect established
+  domain vocabulary, obvious short locals, and generated or external names.
 
-- flatten control flow or make the happy path explicit;
-- remove genuine duplication or dead code;
-- rename concepts to match their role;
-- extract a cohesive function, type, or module;
-- replace an awkward data structure with one that expresses the invariant.
+## 4. Verify and report
 
-Follow local conventions and keep public APIs, dependencies, and architectural boundaries stable.
-Supporting renames or extractions belong in the same change only when they serve the target.
+Repeat the baseline with the same inputs and compare observable results. If they
+differ, isolate and correct or undo the offending step; do not rewrite expectations
+to bless a behavior change. Run relevant repository checks and inspect the final
+diff and affected callers for accidental contract changes.
 
-Treat naming difficulty as design evidence: when several candidate names remain broad, conditional,
-or need implementation narration, inspect for unclear or mixed responsibilities, an ambiguous
-representation, or the wrong owner rather than choosing a longer generic label. Use `codebase-design`
-for module responsibility questions within this workflow. Within the authorized behavior-preserving
-scope, reshape or split only when the diagnosis supports it and a precise concept name becomes
-possible; otherwise report the unresolved ambiguity and seek permission for any required public API
-or architectural change. Naming evidence is neither a suffix blacklist nor an automatic split rule.
-Established domain vocabulary, short obvious locals, and generated or external names remain valid.
-
-Completion: the target is measurably improved and every changed line supports that improvement or
-preserves its contract.
-
-### 4. Verify the contract
-
-Repeat the baseline checks and run the repository's relevant typecheck, tests, lint, or build.
-Inspect the final diff and affected callers for accidental behavior or API changes. Compare the
-before and after using the target's evidence: fewer branches, less duplication, narrower ownership,
-clearer names, or a smaller public surface.
-
-Completion: relevant checks pass, or unrelated failures are reported with evidence; compatibility
-is confirmed; and the improvement is demonstrated by a specific before/after comparison.
-
-## Report
-
-State:
-
-- the structural target and what changed;
-- the preservation evidence and commands run;
-- the concrete before/after improvement;
-- unresolved coverage gaps, assumptions, or separately scoped opportunities.
+Report the target, edits, commands and results, and remaining gaps or pre-existing
+failures. Demonstrate the improvement by walking the same task before and after:
+for example, one policy edit instead of three synchronized edits, without new
+caller obligations. Fewer lines alone do not establish a cheaper change.

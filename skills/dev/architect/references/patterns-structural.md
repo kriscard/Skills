@@ -1,160 +1,45 @@
-> **Read this when:** user needs to compose, wrap, adapt, structure objects, or provide simplified access to complex subsystems. Also covers creational patterns (how objects are created).
+> **Read this when:** comparing creation, wrapping, adaptation, composition,
+> or access to a subsystem.
 
 # Structural and Creational Patterns
 
-The classic GoF patterns map directly to modern frontend development. Instead of class hierarchies, these patterns manifest through ES6 modules, closures, hooks, and component composition.
+Start with a caller that must know too much. Identify the decision or lifecycle
+that would move, its owner, and what callers would still need to know. Prefer an
+ordinary call or local conditional when it already keeps the knowledge local.
 
----
+## Creation
 
-## Creational Patterns
+- **Factory:** centralize construction when several callers repeat the same
+  selection or setup. A local function may suffice. A registry adds work if each
+  new case also requires updating parallel lists. Define unknown-input behavior.
+- **Shared instance (singleton):** establish the required lifetime first. A
+  module export does not ensure one instance across workers, and mutable process
+  state may leak across requests. Give resource creation and disposal an owner;
+  keep request-specific state request-scoped.
+- **Builder:** useful when several construction paths share staged constraints
+  or validation. Prefer a value and a constructor when callers can supply all
+  inputs together. Avoid a fluent API that leaves callers to remember valid order.
 
-### Factory Method
-**Problem:** Creating different components or objects based on dynamic input, without a massive `if/switch` block that grows with every new type.
+## Composition
 
-**Frontend use:**
-```tsx
-// Instead of:
-if (type === 'text') return <TextBlock data={data} />
-if (type === 'image') return <ImageBlock data={data} />
-if (type === 'video') return <VideoBlock data={data} />
+| Pattern | What it can hide | What to check |
+|---|---|---|
+| Adapter | Translation between an external contract and a local role | Preserve units, absence, and error meanings; do not hide a semantic mismatch behind field renames. |
+| Composite | Traversal of leaves and groups under one operation | Do they really support the same operation, or must callers still branch on node type? |
+| Decorator | A behavior around an existing operation, such as timing | Check wrapper order, duplicate effects, and exception propagation. A UI guard cannot enforce server authorization. |
+| Facade | Setup, sequencing, and cleanup for a complete operation | Does it remove obligations or just rename every underlying call? |
+| Proxy | Access to another implementation through the same interface | Check whether caching, lazy loading, or interception changes freshness, latency, or failure behavior. |
 
-// Factory function:
-const blockComponents = { text: TextBlock, image: ImageBlock, video: VideoBlock }
-const BlockFactory = ({ type, data }) => {
-  const Component = blockComponents[type]
-  return Component ? <Component data={data} /> : null
-}
-```
+## Example: importing a report
 
-**Use when:** rendering varies by data type, API-driven UI, CMS block systems, dynamic forms.
+If three importers each map an external record, open a session, upload batches,
+and close the session on failure, distinguish two changes:
 
----
+- A wire-format change should affect the adapter, not the session lifecycle.
+- A cleanup rule should affect one session owner, not three importers. A facade
+  can own the operation while callers still decide which records to import.
 
-### Singleton
-**Problem:** Ensuring a single shared instance of a resource (API client, WebSocket connection, global store).
-
-**Frontend use:**
-```ts
-// ES module export is a natural Singleton — evaluated once, shared everywhere
-export const apiClient = new ApiClient({ baseURL: process.env.API_URL })
-export const wsConnection = new WebSocketManager()
-```
-
-**Use when:** shared global resources that must be initialized once.
-**Warning:** Singletons are hard to test. For testing, inject via props/context instead of importing directly.
-
----
-
-### Builder
-**Problem:** Constructing complex objects step-by-step before committing to the final output.
-
-**Frontend use:**
-```ts
-// Building a complex GraphQL query or chart config incrementally
-const query = new QueryBuilder()
-  .select(['id', 'name', 'avatar'])
-  .where({ status: 'active' })
-  .orderBy('createdAt', 'desc')
-  .limit(20)
-  .build()
-```
-
-**Use when:** object construction has many optional steps, deeply nested GraphQL queries, complex chart/table configurations assembled from user input.
-
----
-
-## Structural Patterns
-
-### Adapter
-**Problem:** Translating between two incompatible interfaces — typically an external API response and your internal data model.
-
-**Frontend use:**
-```ts
-// External API returns snake_case, your components expect camelCase
-function adaptUser(apiResponse: ApiUser): User {
-  return {
-    id: apiResponse.user_id,
-    displayName: apiResponse.display_name,
-    avatarUrl: apiResponse.avatar_url,
-  }
-}
-```
-
-**Use when:** external data format ≠ internal component format. API response shape changes don't cascade into components — only the adapter changes.
-
----
-
-### Composite
-**Problem:** Treating individual items and groups of items uniformly so they can be nested arbitrarily.
-
-**Frontend use:** The foundation of React's component model. `<Button>` and `<Form>` are both "components" to their parent. Recursive tree structures (file explorers, nested menus, comment threads) use this pattern directly.
-
-```tsx
-// Both leaf and composite implement the same interface
-const MenuItem = ({ item }) => item.children
-  ? <MenuGroup items={item.children} />
-  : <MenuLeaf label={item.label} />
-```
-
-**Use when:** building tree structures, nested UIs, or any hierarchy where parent and child have the same conceptual type.
-
----
-
-### Decorator
-**Problem:** Adding behavior to an existing component or function without modifying it — cross-cutting concerns like logging, telemetry, access control, or memoization.
-
-**Frontend use:**
-```tsx
-// HOC as Decorator — adds auth check without touching the wrapped component
-function withAuth<P>(Component: React.ComponentType<P>) {
-  return function AuthGuard(props: P) {
-    const { isAuthenticated } = useAuth()
-    if (!isAuthenticated) return <Redirect to="/login" />
-    return <Component {...props} />
-  }
-}
-```
-
-Prefer the repository's established composition mechanism. Use tree-level decoration when behavior must wrap rendering or lifecycle; use hooks or plain modules when only logic is shared.
-
-**Use when:** adding behavior that's orthogonal to the component's core responsibility — analytics, error handling, feature flags, access control.
-
----
-
-### Facade
-**Problem:** Complex browser APIs or third-party libraries have verbose, inconsistent interfaces. Hide them behind a clean, domain-specific abstraction.
-
-**Frontend use:**
-```ts
-// Wrap the verbose IntersectionObserver API into a clean hook
-function useIntersectionObserver(options?: IntersectionObserverInit) {
-  const [isIntersecting, setIsIntersecting] = useState(false)
-  const ref = useRef<Element>(null)
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsIntersecting(entry.isIntersecting),
-      options
-    )
-    if (ref.current) observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [options])
-  return { ref, isIntersecting }
-}
-```
-
-**Other examples:** `useGeolocation()` over `navigator.geolocation`, `useLocalStorage()` over `localStorage`, a typed API client over raw `fetch`.
-
-**Use when:** the raw API is verbose, the same setup/teardown is repeated in many places, or you want to swap the underlying implementation later.
-
----
-
-### Proxy
-**Problem:** Controlling or intercepting access to another object — for lazy loading, caching, access control, or logging.
-
-**Frontend use:**
-- **Lazy-loaded components:** `React.lazy()` is a Proxy — it intercepts component rendering and defers loading until needed
-- **API interceptors:** Axios/fetch interceptors intercept requests before they reach the network (add auth headers, log, handle 401s)
-- **Test doubles:** mock service workers intercept actual HTTP calls
-- **JavaScript Proxy for reactive objects:** Vue 3's reactivity system uses `Proxy` to intercept property access
-
-**Use when:** you need to intercept access to something (requests, component renders, object properties) without the caller knowing.
+Check a failed batch through the import interface: what partial result is visible,
+who closes the session, and can the caller safely retry? If one existing function
+already owns these decisions, keep it. Separate decisions need not become separate
+classes or services.

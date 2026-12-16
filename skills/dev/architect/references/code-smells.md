@@ -7,11 +7,8 @@ A smell is a prompt to gather evidence, not a verdict. Describe the observed
 change pattern first, then use the `codebase-design` vocabulary to locate the
 interface or seam responsible.
 
-This catalog is deliberately non-exhaustive. An unnamed symptom still qualifies
-when evidence shows change amplification, cognitive load, unknown unknowns,
-obscured ownership, or behavior leaking across interfaces. Describe it in the
-repository's own terms and apply the same refactor gate; never force it into the
-nearest named smell.
+Use the closest signal only when it fits. For an unnamed symptom, trace the
+same evidence in repository terms rather than forcing a label.
 
 ## Architecture signals
 
@@ -123,27 +120,14 @@ error risk justifies the interface cost.
 Collections depend on positional synchronization or duplicated keys. Model one
 record per concept or establish an explicit keyed relationship.
 
-## Refactor gate
+## Is a structural change warranted?
 
-Refactor when all are true:
+Compare a local fix and no change with the proposed boundary change. Use the
+same representative modification to show who would coordinate less often and
+what compatibility or migration burden they would take on instead. If the
+symptom is unproven, or ownership and locality do not improve, keep the current
+boundary and name the missing evidence.
 
-1. the symptom is demonstrated by current code, history, defects, or measured
-   friction
-2. the proposed interface has a clear owner and improves leverage or locality
-3. behavior can be protected by tests or another observable verification loop
-4. migration can be incremental or has an explicit rollback
-
-Choose the smallest structural change that addresses the demonstrated cause.
-Separate behavior-preserving moves from behavior changes when that separation
-improves review and rollback; do not impose commit boundaries that make the work
-less coherent.
-
-## Reporting format
-
-```text
-Observed: concrete change pattern and evidence
-Cause: interface, ownership, or seam problem supported by the evidence
-Impact: defect risk, change amplification, cognitive load, or unknown unknowns
-Refactor: smallest boundary or interface change
-Verification: behavior that must remain stable
-```
+Include the cause, impact, stable behavior, and incremental migration or recovery
+path in the architecture recommendation. Leave authorized behavior-preserving
+edits and before/after checks to `refactor`.
