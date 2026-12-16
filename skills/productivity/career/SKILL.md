@@ -13,8 +13,10 @@ Turn the user's actual target, evidence, constraints, and company context into a
 1. Name the decision or artifact: target search, resume, interview, offer, review, or promotion case.
 2. Gather only facts that can change the recommendation.
 3. Separate sourced facts, user evidence, assumptions, and jurisdiction- or company-specific unknowns.
-4. Produce the requested artifact or recommendation.
-5. End with one to three actions the user can take this week.
+4. Produce only the requested artifact or recommendation. For a close decision, name the trade-off and the fact that would change your advice.
+5. When next steps are useful, suggest up to three feasible actions that respect the user's constraints.
+
+Separate private evidence from sendable wording. Keep confidential feedback, compensation details, customer identifiers, and internal links out of searches and audience-facing drafts unless necessary and authorized. Don't invent motives or assign blame.
 
 Complete when the user has a revised artifact, an explicit decision with trade-offs, or a dated action list.
 
@@ -22,7 +24,7 @@ Complete when the user has a revised artifact, an explicit decision with trade-o
 
 Establish the target role, level, company shape, location constraints, and strongest relevant evidence before rewriting. Select evidence for the target rather than enforcing universal page counts or age cutoffs.
 
-A strong bullet names the user's action, scope, and observable result. Preserve credible qualitative impact when a numerical metric does not exist; never invent one.
+A strong bullet names the user's action, scope, and observable result. Credit team outcomes without claiming sole ownership. “Wrote the migration guide used by two teams” can stand on its own; don't turn adoption into hours saved without evidence.
 
 Complete when every retained section supports the target and every rewritten claim is traceable to user-provided evidence.
 
@@ -30,9 +32,9 @@ Complete when every retained section supports the target and every rewritten cla
 
 Build a small evidence bank around leadership, conflict, ambiguity, failure, execution, and technical judgment. For each story, distinguish context, the user's action, outcome, and lesson. Adapt the same evidence honestly rather than manufacturing one story per question.
 
-For technical preparation, derive exercises from the target role and interview format. Treat public preparation lists as options, not universal requirements.
+For technical practice, use the role and interview format. In a mock interview, let the user reason first. Probe one changed constraint or ask what evidence ruled out the alternative. Give feedback on their actual answer and offer a retry. If they asked for a model answer, give it as a draft, not proof of readiness.
 
-Complete when the user can tell the highest-priority stories concisely and the preparation plan targets known interview stages.
+Distinguish prepared stories from those the user has actually practiced. Report only observed strengths and gaps.
 
 ## Offer and negotiation
 

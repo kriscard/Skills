@@ -40,7 +40,7 @@ Distinguish:
 - **output:** RFC accepted, review changed the design, project shipped
 - **outcome:** incidents fell, another team adopted the pattern, delivery time improved
 
-Promotion cases lead with outcomes and use activities as provenance.
+Promotion cases lead with outcomes and use activities as provenance. Test the strongest claim against a competing explanation. If incidents fell after a rollout but traffic also fell, compare rates over comparable periods if available. Otherwise report the counts and limitation, not a causal win. Credit collaborators and isolate what the user decided, changed, or enabled.
 
 ## Assessment
 

@@ -27,7 +27,9 @@ Complete when:
 - the doc type is named
 - the primary audience is named
 - the reader job is stated as `Reader needs to <do/decide/understand> so they can <outcome>`
-- missing inputs are requested before drafting
+- only missing inputs that block a useful draft are requested
+
+Use this framing to guide the work. Don't prepend it to the document or expand a small edit into a full template.
 
 ### 2. Load the matching reference
 
@@ -54,6 +56,15 @@ explicit `TBD`/question for the user.
 Lead with what the reader needs first. Show before explaining when the reader must do something;
 state the decision or proposal before deep rationale when the reader must decide.
 
+For decisions, distinguish checking that the design was implemented from checking that it worked.
+A test that one worker acquired a lease doesn't establish that a job never ran twice. Name the
+observation that would warrant revisiting the choice, without rewriting earlier rationale.
+
+Assume readers lack the author's context. Name the affected people and the practical cost to them.
+Describe failures as conditions the reader can recognize and recover from, not personal mistakes:
+“Your session expired. Sign in again, then retry the export.” Use synthetic examples; keep secrets,
+private links, customer details, and identifiable quotes out of material not cleared for that audience.
+
 Complete when:
 
 - the opening answers the reader job
@@ -66,7 +77,7 @@ Complete when:
 Before delivering, verify:
 
 - [ ] First sentence says what this is or what decision/proposal is being made
-- [ ] Code examples or commands were run when an environment is available; otherwise marked unverified
+- [ ] Examples match the actual interface. Run commands only in a safe, authorized environment; mark untested steps and distinguish expected from observed output
 - [ ] Required config, inputs, env vars, and permissions are documented
 - [ ] Common errors or risks include what to do next
 - [ ] Links referenced in the doc were checked when accessible

@@ -61,10 +61,9 @@ If there's significant technical design, link to a separate architecture doc rat
 
 ## Success Metrics
 
-How do we know it's working post-launch?
-- Leading indicators (adoption, engagement)
-- Lagging indicators (retention, revenue, NPS)
-- Counter-metrics (what should NOT get worse)
+What observable change for affected users would count as success? Compare with the starting point over a meaningful period. Label targets as proposals, not results; flag unknown baselines.
+- Distinguish adoption from the intended outcome (opened the wizard vs. completed setup).
+- Name a regression that would change the plan, even if adoption rises (more failed setups).
 
 ## Risks
 

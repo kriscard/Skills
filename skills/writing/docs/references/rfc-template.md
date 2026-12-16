@@ -46,15 +46,12 @@ This is the section that gets the most iteration. Start with the highest-uncerta
 
 ## Alternatives Considered
 
-For each alternative:
-- What it is
-- Why it was rejected (not just "it's worse" — be specific)
-
-Reviewers will think of these themselves. Pre-empt them or get pulled into the same discussion 5 times.
+Compare viable alternatives (including doing nothing when realistic) on the same constraints.
+Where does the strongest alternative win? What assumption favors the proposal, and what result would reverse the recommendation? Don't call an option rejected before a decision.
 
 ## Trade-offs
 
-What this proposal gives up. No design is free — being explicit about costs builds trust.
+Who bears the cost, including during rollout? State the strongest objection fairly. Separate measured effects from predictions and point to supporting evidence or a check reviewers can reproduce.
 
 ## Migration / Rollout
 
@@ -66,7 +63,7 @@ Things the author isn't sure about. **This is where the discussion lives** — f
 
 Examples:
 - Should we support backward compatibility for X, or break it cleanly?
-- Is the team okay with N weeks of dual-write before cutover?
+- Which readers still need the old format, and what would demonstrate that cutover is safe?
 
 ## Decision Log
 

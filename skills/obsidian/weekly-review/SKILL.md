@@ -42,6 +42,14 @@ A potential atomic note should be worth remembering beyond the reviewed week. De
 items and exclude work already completed. Missing or sparse notes are evidence gaps, not proof that
 nothing happened. Use external systems only when the user explicitly requests them.
 
+When a decision mattered, compare the expected effect with dated observations in **Key Findings**.
+For example: “Monday's shorter handoff was meant to reduce interruptions. Friday's notes mention two
+interruptions, but there's no prior count to compare.” Keep conflicting evidence visible. Don't turn
+a draft into a lesson learned, a sequence into a cause, or a possible check into an assigned task.
+
+Summarize only what's needed. Leave private quotes, health details, and identifying information in
+their source notes; omit links that would expose them. Describe constraints without blaming people.
+
 Completion: every proposed item traces to a weekly or daily note, a linked source, or an explicit user
 correction.
 

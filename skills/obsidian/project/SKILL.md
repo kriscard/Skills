@@ -19,13 +19,15 @@ and metadata requirements only when the live schema defines them.
 - Update: capture a decision, question, thought, or lesson.
 - Complete: done, stopped, or archive.
 
-Ask when the mode is ambiguous.
+Ask when the mode is ambiguous. For every mode, read `../vault/SKILL.md` and the vault's `AGENTS.md`
+before accessing project notes. Keep sensitive context at its source; summarize only the relevant
+constraint, without private messages, names, or customer data.
 
 ## Create
 
 ### 1. Search and validate
 
-Read `../vault/SKILL.md` and `AGENTS.md`, then discover and read the active Project template.
+Discover and read the active Project template.
 Search the live Projects location and inspect close matches before proposing a duplicate.
 
 Confirm the work is a Project rather than an Area: it must be an active finite effort with a
@@ -57,13 +59,19 @@ approved project-index link.
 Resolve and read the canonical project note. Compare its recorded state with user-provided evidence.
 Draft only the sections that changed and distinguish observed staleness from assumptions.
 
+For a consequential decision, preserve what was known at the time: why this option over the credible
+alternative, the expected effect, and what observation would make the team reconsider. Keep proposals
+separate from decisions. Use the existing prose, not a new form.
+
 Show the exact change, obtain approval, update safely, and reread. Do not rewrite supporting or
 human-owned notes without permission from `AGENTS.md` and the user.
 
 ## Complete
 
-Confirm whether the outcome was achieved, deliberately stopped, or superseded. Offer a concise
-retrospective before archiving. Preview:
+Confirm whether the work finished, stopped, or was superseded. For a brief retrospective, compare
+the original expectation with the observed result and its source. A rollout can be complete while its
+effect remains unknown. Preserve surprises and contrary evidence; say what to repeat or change only
+when supported. Preview:
 
 - final status and outcome;
 - lessons or decisions worth retaining;

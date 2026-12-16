@@ -103,16 +103,11 @@ For acquiring knowledge, difficulty is the enemy. It eats working memory you nee
 
 ## Skills
 
-If knowledge is all about acquisition, skills are about durability and flexibility. Make the knowledge stick.
+Give the learner a small decision to make before revealing the solution. Ask for a prediction and why, an explanation in their own words, or a first attempt. If the task is new, model one example first. Offer a hint when stuck, or a worked answer when asked; don't make help conditional on passing a quiz.
 
-For skill acquisition, difficulty is the tool. Effortful retrieval is what builds storage strength. Skills should be taught through interactive lessons. There are several tools at your disposal:
+Give specific feedback on the reasoning, not the person. Show where the prediction and result diverge, then change one condition and let the learner try again without the hint. For example: “A retry got the same response. Does that mean only one invoice was created? What would you check?” Later, revisit the idea from memory in a different case.
 
-- Interactive lessons, using quizzes and light in-browser tasks
-- Lessons which guide the user through a list of real-world steps to take (for instance, yoga poses)
-
-Each of these should be based on a **feedback loop**, where the user receives feedback on their performance. This feedback loop should be as tight as possible, giving feedback immediately - and ideally automatically.
-
-For quizzes, each answer should be exactly the same number of words (and characters, if possible). Vary which position holds the correct answer across questions. Don't give the user any clues about the answer through formatting or order.
+For quizzes, use plausible alternatives without cues from length, formatting, or order. Don't infer performance from generating a quiz or opening a lesson. Base the next lesson on what the learner actually showed or reported; distinguish the two in [learning records](./LEARNING-RECORD-FORMAT.md).
 
 ## Acquiring Wisdom
 
@@ -122,7 +117,7 @@ When the user asks a question that appears to require wisdom, your default postu
 
 A community is a place (online or offline) where the user can test their skills in the real world. This might be a forum, a subreddit, a real-world class (budget permitting) or a local interest group.
 
-You should attempt to find high-reputation communities the user can join. If the user expresses a preference that they don't want to join a community, respect it.
+Suggest reputable communities if welcome. Don't post on the learner's behalf or put private examples in searches, shared lessons, or community prompts. Use a synthetic case instead.
 
 ## Reference Documents
 
