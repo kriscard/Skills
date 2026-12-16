@@ -13,7 +13,7 @@ Keep tasks in their existing trackers. Keep judgment human.
 
 ## 1. Establish scope and context
 
-Read `../vault/SKILL.md`, then the live vault-root `AGENTS.md` and its required personal context.
+Read `../vault/SKILL.md`, then the live vault-root `AGENTS.md`. Select scope before reading notes.
 Resolve today's date and timezone from the user or environment; use the vault's stated timezone when
 no override is given. Apply the live schema rather than the original author's vault layout.
 
@@ -29,6 +29,8 @@ AskUserQuestionTool (or the runtime's structured question tool) to ask:
 If no structured question tool is available, ask the same question in text. All means three focus
 areas total, not three per domain. Work mode still respects sleep and presence without turning private
 concerns into a work briefing. Personal mode does not query work trackers or work messages.
+Read only the required personal context relevant to that scope. A focus request is read-only across
+connectors: no replies, status updates, task edits, or calendar changes.
 
 Completion: scope, local date, timezone, vault contract, and required decision context are known.
 
@@ -45,7 +47,7 @@ this skill. Ask when several accounts, workspaces, or calendars make the intende
 | Recent reflection | Obsidian | Existing daily notes from the last 14 days, including today; relevant current weekly note |
 | Work tasks | Jira MCP | Work/All: active assigned issues, deadlines, blockers, and relevant sprint context |
 | Personal tasks | Linear MCP | Personal/All: active personal-project issues and relevant milestones |
-| Messaging | Slack MCP | Work/All: actionable mentions, accessible DMs, and relevant threads from the last 48 hours |
+| Messaging | Slack MCP | Work/All: actionable mentions and relevant threads from the last 48 hours; include DMs only if authorized and relevant |
 | Schedule | Google Calendar MCP | Remaining events today; tomorrow only when preparation matters today |
 | Meeting commitments | Granola MCP | Relevant meetings from the last seven days: explicit commitments by Chris and unresolved decisions |
 | Local meeting context | Obsidian | Relevant existing meeting snapshots when Granola is unavailable or local context is needed |
@@ -58,7 +60,7 @@ not evidence that a meeting is upcoming. Match local meeting snapshots by meetin
 Do not import meetings as a side effect.
 
 Start with summaries and lists, then fetch details for likely priorities. Expand the window only for a
-specific unresolved commitment and disclose that expansion. Read independent sources concurrently when
+specific unresolved commitment with permission. Read independent sources concurrently when
 the runtime supports it; delegation is not required.
 
 Record what was actually read, its date range, and material gaps. Distinguish unavailable tools,
@@ -110,7 +112,9 @@ clear enough to ask a targeted question instead of inventing priorities.
 
 Keep the result readable in about a minute. Use concise, skeptical, plain language, like a colleague
 on Chris's side. Challenge weak assumptions without lecturing or manufacturing a punchy conclusion.
-Quote the user's words exactly; distinguish suggestions from recorded commitments.
+If quoting the user, quote exactly; distinguish suggestions from recorded commitments. Describe
+availability or dependencies without repeating private reasons, DM text, or meeting dialogue. In
+links and the source footer, use source types and windows instead of sensitive titles or identities.
 
 ### Three focus areas
 

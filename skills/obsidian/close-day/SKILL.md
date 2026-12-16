@@ -15,8 +15,9 @@ Read `../vault/SKILL.md` and the live `AGENTS.md`. Resolve the local date and ti
 existing daily note and relevant linked notes. Use its actual headings. If the daily note is missing,
 report that gap and continue only with available evidence; do not create a daily note as a side effect.
 
-When Granola imports are needed, read `../import-meetings/SKILL.md` and use that workflow for access,
-retrieval, deduplication, and approved snapshot creation. If access is unavailable, continue locally.
+For missing snapshots, offer a Granola import unless already requested. Only when authorized, read
+`../import-meetings/SKILL.md` and use that workflow for access, retrieval, deduplication, and approved
+snapshot creation. If declined or unavailable, continue locally.
 
 Always inspect the schema's Meetings folder for the reviewed day, even if Granola is absent or no
 import ran. Select notes by meeting date in the review timezone, not import time. Read their content;
@@ -48,7 +49,8 @@ Suggested follow-ups, not automatic commitments.
 
 Omit empty sections. Separate the user's recorded thoughts from the agent's suggestions. A sparse log
 is not proof that nothing happened. Do not invent learning or turn meeting assignments into the user's
-commitments. Link evidence where it helps.
+commitments. Summarize relevant decisions rather than quoting participants or listing attendees.
+Link evidence where it helps, checking that even the link title suits the review's audience.
 
 Completion: every factual statement has a source and proposed notes/actions are visibly suggestions.
 

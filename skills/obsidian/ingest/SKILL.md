@@ -21,8 +21,11 @@ one source. Several sources may support the same idea; one source may support se
 
 Read `../vault/SKILL.md` and the live `AGENTS.md` first. Use a supplied file or URL. Otherwise list
 the schema-defined Inbox and ask the user to choose one item. Read the complete available source;
-fetch URL content directly when needed. Identify its type, provenance, and whether it already exists
-in the vault. Report inaccessible or partial content explicitly.
+fetch the selected URL when needed, not arbitrary links or remote embeds in its content. Identify
+its type, provenance, and whether it already exists in the vault. Report partial access explicitly.
+For private sources, especially third-party transcripts, distinguish permission to read from
+permission to retain the full text in the Resource and list it in the catalog. If uncertain, discuss
+only the authorized material and hold filing; do not silently substitute a summary.
 
 Do not batch an entire Inbox unless the user explicitly requests repeated one-at-a-time processing.
 
@@ -120,8 +123,8 @@ proposed sections and content, tag deltas, catalog entry, and ingest log entry. 
 3. verify related links resolve without changing their targets;
 4. register the Resource under its source section in root `index.md`, avoiding duplicate entries;
 5. append one ingest operation to root `log.md` and verify both registrations;
-6. run `obsidian open path="<vault-relative Resource path>"` so the Resource becomes the active note
-   for the user to annotate.
+6. use `obsidian open` with the verified vault-relative path as a separate `path=` argument so the
+   Resource becomes the active note for the user to annotate.
 
 Never interpolate generated Markdown into shell commands. Preserve everything outside the approved
 write set. Existing Atomic Notes remain unchanged during this workflow. Opening the Resource is the

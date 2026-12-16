@@ -19,7 +19,9 @@ result. If history was compacted or unavailable, state the coverage limit.
 
 Collect outcomes, decisions and reasons, useful examples, changed files, verification results, and
 work deliberately deferred. Separate pre-existing changes from work performed in this session.
-Exclude credentials, secrets, and unnecessary personal or workplace data.
+Exclude credentials, secrets, and unnecessary personal or workplace data. Replace sensitive command
+arguments and sample values with placeholders; summarize other people's messages only when a
+verified decision depends on them. Do not carry private conversation links into the log.
 
 Completion: every claimed outcome has session evidence; failures and unverified work remain explicit.
 
@@ -54,9 +56,10 @@ Paths and the purpose of each session change.
 Unfinished work, known limitations, and questions left open.
 ```
 
-Omit sections without evidence. Account for every known session-changed file, grouping repetitive
-paths only when the complete file list remains available in a linked receipt. Include useful detail
-without dumping the transcript or raw tool output. Keep planned and completed work distinct.
+Omit sections without evidence. Account for every known session-changed file. Group repetitive
+paths with a permitted receipt when available; if names are sensitive, use counts by purpose and
+flag withheld detail rather than linking a private receipt. Keep planned and completed work distinct.
+Do not dump the transcript or raw tool output.
 
 Completion: the path is collision-safe and the draft records both outcomes and remaining work.
 

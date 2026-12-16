@@ -5,7 +5,8 @@
 ## Choose a precise target
 
 Link the page for a general relationship, an existing heading for a section, and an existing block ID
-for a particular passage. Use an embed only when displaying the source passage helps the reader.
+for a particular passage. Use an embed only when displaying the source passage helps the reader
+and the destination audience may see that passage. A plain link may still disclose a private title.
 
 ```markdown
 [[Source Note#Limitations]]

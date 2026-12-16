@@ -56,9 +56,10 @@ is known.
 
 ### 4. Synthesize with citations
 
-Answer concisely from the pages and cite them with navigable `[[wikilinks]]` or paths. Separate what
-the vault says from general knowledge. If the search found no credible coverage, say so and offer a
-general answer rather than stretching a weak match.
+In a private answer, cite supporting pages with navigable `[[wikilinks]]` or paths. For a shareable
+version, include only claims the audience may see; keep private citations in a separate private reply,
+not a footnote in the shared draft. Separate what the vault says from general knowledge. If the search
+found no credible coverage, say so and offer a general answer rather than stretching a weak match.
 
 Offer `create-note` when the answer develops a reusable explanation, comparison, connection, or
 question. Use `save-session` only when the user wants a dated record of the session itself.

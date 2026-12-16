@@ -106,7 +106,11 @@ Inbox size, unresolved links, and notes in the selected scope. Counts provide co
 
 ## 4. Report findings
 
-For each finding include:
+Keep exact findings in the private review. For a shareable report, aggregate by rule and severity;
+use neutral examples rather than paths, note excerpts, link targets, or raw query results. Do not
+publish the report as part of the audit.
+
+For each private finding include:
 
 - severity: high, medium, or low;
 - confidence: verified, sampled, or candidate;
@@ -125,7 +129,7 @@ Group safe proposals, but let the user select individual items. Before any later
 1. read affected files again;
 2. show exact moves or content changes;
 3. explain link/index consequences;
-4. obtain explicit approval per destructive action;
+4. obtain explicit approval for the exact fix set and individually confirm destructive actions;
 5. use the `vault` safe-write rules;
 6. verify the result.
 

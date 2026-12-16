@@ -36,8 +36,8 @@ For each note:
    - explicitly inactive work or a record the user wants archived → Archive;
    - unclear → remain in Inbox;
    classify by purpose rather than age, length, or polish; preserve content during a move;
-4. propose one specific destination and explain the evidence;
-5. wait for the user's decision.
+4. show the exact source and destination paths, any automatic link updates, and the reason for the move;
+5. wait for the user's decision. A different destination needs a new preview, not a blind move.
 
 Offer at most four authored choices:
 
@@ -54,7 +54,8 @@ reference material first.
 
 ## 3. Execute and verify
 
-Use the current Obsidian CLI help for move/delete syntax. After each approved operation, verify the
+Use the current Obsidian CLI help for move/delete syntax. Check that the source still matches and
+the destination is permitted and unoccupied. After each approved operation, verify the
 source and destination state. On failure, stop that item and report it rather than incrementing the
 processed count.
 

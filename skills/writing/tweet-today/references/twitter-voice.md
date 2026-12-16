@@ -103,7 +103,7 @@ Avoid snippets when:
 - the tweet becomes unreadable on mobile
 - a screenshot would work better than inline code
 
-Before publishing snippets, apply the safety gate in `SKILL.md`.
+Apply the safety gate in `SKILL.md` before suggesting a snippet or screenshot.
 
 ## Do
 
@@ -111,7 +111,7 @@ Before publishing snippets, apply the safety gate in `SKILL.md`.
 - Keep the claim modest unless the evidence is strong.
 - Prefer “I like…”, “I recommend…”, “I never get why…” over generic advice voice.
 - Make one point per tweet.
-- Use quoted material or links as receipts when relevant.
+- Use public, shareable quotes or links as receipts when relevant.
 
 ## Don't
 

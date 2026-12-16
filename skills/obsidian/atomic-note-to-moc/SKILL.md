@@ -30,6 +30,8 @@ presence in a Base does not prove correct classification; absence does not prove
 Distinguish taxonomy-grounded classification from stale folder filters or compatibility lists.
 Keep reusable knowledge in its schema-defined location; add no tags or moves just to satisfy an
 old query. Read dependencies and report impact, keeping Base/plugin changes outside tagging scope.
+If a tag would surface the note in a shared view, include the newly visible title and fields in the
+private preview and confirm that audience before applying the tag.
 
 Preserve ownership and unrelated metadata. Propose an index entry when the schema requires one;
 register it only within an approved write set.

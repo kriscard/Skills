@@ -28,8 +28,10 @@ ambiguous. Read likely matches and classify each candidate as:
 
 ## 3. Present candidates
 
-For each candidate show its source path, a short exact excerpt, recurrence evidence, related pages,
-and recommended outcome. The user selects what to promote and may change the grouping or target.
+For each candidate show its source path, a short exact excerpt where safe, recurrence evidence,
+related pages, and recommended outcome in the private review. Preserve the idea without copying
+journal context or revealing a private source title to a broader readership. The user selects what
+to promote and may change the grouping or target.
 
 ## 4. Hand off and verify
 
@@ -43,5 +45,5 @@ and recommended outcome. The user selects what to promote and may change the gro
 Resolve destinations and active templates from the live schema. Preserve the source daily note;
 promotion creates or enriches an approved destination rather than moving or rewriting the journal.
 
-After approval, use the `vault` safe-write flow. Add source backlinks only where ownership permits,
-then reread every affected note. Report promoted, enriched, deferred, and skipped candidates.
+Include any permitted source links in the exact destination preview; do not edit the journal to
+create backlinks. After approval, use the `vault` safe-write flow and reread each affected note. Report promoted, enriched, deferred, and skipped candidates.

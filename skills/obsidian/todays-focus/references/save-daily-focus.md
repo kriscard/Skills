@@ -18,7 +18,9 @@ Completion: the contract permits the proposed daily-note write, or saving is cle
 ## 2. Prepare the focus section
 
 Read today's daily note in full. If missing, use the live daily template with date fields resolved;
-leave the template itself unchanged.
+leave the template itself unchanged. Check whether the daily note can retain the whole reflection,
+including work links and the footer. If not, preview a safe revision for fresh approval or keep it
+in conversation. Choosing “save” does not approve an unseen revision.
 
 Put the complete reflection beneath `## Today's Focus`: three focus areas, checking in, questions to
 sit with, date, scope, and the source footer. Reuse the skill's output headings beneath that section.

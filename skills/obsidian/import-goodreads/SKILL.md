@@ -88,8 +88,9 @@ an unchanged MOC or Base as reconciled when its existing query already handles t
 Preview the exact write set, including new-note content, changed metadata, review blocks,
 separately approved private-note blocks, tag deltas, book-link sections on each affected endpoint,
 MOC sections, Base configuration, and schema
-changes if any. For a large import, a local reviewable plan may hold the complete per-book diffs;
-a count summary alone is not approval of unseen overwrites.
+changes if any. For a large import, obtain separate permission for the private location and contents
+before saving a review plan with complete per-book diffs. Keep unapproved Private Notes out of that
+plan and diagnostics. A count summary alone is not approval of unseen overwrites.
 Separate unresolved conflicts from approvable changes. Obtain explicit approval before any writes.
 Templates, deletions, moves, and broader taxonomy changes require their own explicit scope.
 
