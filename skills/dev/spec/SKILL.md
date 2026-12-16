@@ -1,6 +1,6 @@
 ---
 name: spec
-description: Builds reviewed requirements, technical design, and an executable implementation plan from an issue URL or requirements text, then stops at approval.
+description: Build reviewed requirements, technical design and an executable plan from an issue or requirements, then stop at approval. For investigation-only spikes, return a discovery brief without approval or execution.
 disable-model-invocation: true
 argument-hint: "[issue-url or requirements]"
 ---
@@ -74,7 +74,7 @@ After repository discovery, invoke only installed, model-invocable skills whose 
 
 A routed skill advises the current planning stage; `/spec` remains responsible for artifact structure, traceability, and approval. Record accepted conclusions in `spec.md` or `plan.md` rather than copying another skill's workflow. Do not implement while consulting a domain skill.
 
-If a matching skill is unavailable or user-only, continue from repository evidence when that is sufficient. Record a blocker only when the missing guidance prevents a safe, falsifiable artifact. Never load every skill preemptively.
+If a matching skill is unavailable or user-only, continue from repository evidence when that is sufficient. Record a blocker only when the missing guidance prevents a safe, falsifiable artifact. Reuse specialist evidence until the relevant claim, version or scope changes. Never load every skill preemptively or follow a referral back into an active stage.
 
 ## Planning boundary
 

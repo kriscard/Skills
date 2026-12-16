@@ -59,6 +59,15 @@ references only on matching evidence. Resolve relative links against this skill'
 | 3 — Conditional | Auditing source influences and deliberate departures | [Provenance](references/provenance.md) |
 | 3 — Conditional | Evaluating this skill's routing and safety gates | [Routing cases](references/routing-cases.md) |
 
+## Delegation when authorized
+
+Keep one owner for the outcome and final evidence. Delegate only independent questions
+with a shared revision, allowed actions, expected proof and stop condition. Prefer parallel
+reads. Concurrent writers require authorized, isolated workspaces, disjoint responsibilities
+and one integrator. Sequence shared contracts first. Recheck affected behavior on the
+integrated result, not just the workers' snapshots. Never call a worker's own tests an
+independent review.
+
 ## Authority and drift
 
 Ask for explicit user authorization before out-of-scope writes, commits, pushes,

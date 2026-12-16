@@ -3,7 +3,7 @@ name: code-review
 description: >-
   Evidence-based review of pull requests, branch comparisons, working-tree changes,
   or selected code across risk, repository standards, and originating requirements.
-  Use when asked to review code, a PR, changes since a fixed point, or to coordinate
+  Use when asked to review code, a PR, release readiness of a revision, changes since a fixed point, or to coordinate
   an explicitly authorized review → repair → verify loop. Defaults to read-only.
 argument-hint: "[PR number/URL | head [base] | local changes | selected paths]"
 ---
@@ -24,6 +24,7 @@ Read the shared core and exactly one playbook before reviewing:
 | 1 — Required branch | Working-tree changes, selected files, or a snippet | [Local review](playbooks/local.md) |
 | 1 — Replaces read-only branch | User explicitly authorizes review, bounded repair, and verification | [Full loop](playbooks/full-loop.md) |
 | 2 — High | Browser UI or its backing APIs, auth, rendering, caching, or persistence changes | [Frontend/full-stack risks](references/frontend-risk-checks.md) |
+| 2 — Conditional | Asked for a release recommendation or a staged rollout decision | [Release readiness](references/release-readiness.md) |
 | 3 — Conditional | Rationale, source provenance, or updating this workflow | [Sources and adaptations](references/sources.md) |
 
 If a PR/branch also has local edits, keep them separate unless the user explicitly includes

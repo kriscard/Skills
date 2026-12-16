@@ -129,7 +129,10 @@ Absent spec: `not run — no spec available`; partial sources produce partial co
 Discover installed skills and inspect their invocation policy before invoking. Apply matching
 version-aware mechanics within this review's read-only boundary. If missing/user-only, use repository
 contracts, installed types/docs and primary documentation, or request user invocation when needed.
-Specialist conventions do not become repository standards merely because a skill was loaded.
+Ask only for the missing check and reuse current evidence. A specialist returns observations,
+not a separate verdict, implementation, review loop or delegation grant. A reviewer assigned
+by a lead returns to that lead without spawning the reviewer topology again. Specialist
+conventions do not become repository standards merely because a skill was loaded.
 
 | Changed surface | Lens to load when available and model-invocable |
 | --- | --- |

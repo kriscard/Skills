@@ -11,7 +11,12 @@ configuration. Read the selected skill fully and only its triggered references.
 
 Select rows from actual task evidence, not merely a dependency appearing in a manifest.
 Specialists own their detailed methods and version checks; this skill owns execution and
-authority. Advice remains inside the current task, not a separate automatic workflow.
+authority. Pass a specialist the unresolved question, relevant contract, version and
+observation, not the whole session. Reuse an answer while those inputs hold. Do not
+follow a back-reference into an active workflow, start its approval loop or delegate
+again. Return conflicts to the owner; a specialist cannot overrule accepted behavior.
+For a failing check, let `debug` establish cause, then `test` establish regression proof.
+Neither starts a second implementation or review.
 
 | Current-task evidence | Skill | Responsibility |
 |---|---|---|
@@ -33,6 +38,10 @@ authority. Advice remains inside the current task, not a separate automatic work
 | Zod parsing, transforms, structured errors, schema composition or codecs | `zod` | Installed schema runtime contract |
 | Forms implemented with React Hook Form or required by project convention | `react-hook-form` | Form ownership, validation, fields, submission and dirty state |
 
-A React form using Query, MSW tests and Zod may activate several rows, but only for the
-parts that genuinely depend on those mechanisms. Plain text edits activate none of them.
+For a React form with stale server data, begin with the evidence: if the submitted
+payload is correct and the cache remains stale, inspect Query invalidation. Do not
+load schema, form, browser and mock guidance unless the investigation reaches them.
+Prove the fix at the user's observation point: a corrected cache key alone does not
+show that the displayed result refreshes.
+Plain text edits activate none of these specialists.
 For review ownership and repair-return, use [review and return](review-and-return.md).

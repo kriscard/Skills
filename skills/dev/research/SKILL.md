@@ -31,7 +31,9 @@ narrow fact. Load matching references only for these cases:
 | 1 | Explicit deep research, consequential choices, contested evidence or research into team practices | [Deep research](references/deep-research.md) |
 
 Combine both when applicable. For a live defect, use the debugging workflow for reproduction;
-research supplies external facts, not a diagnosis from a search result.
+research supplies external facts, not a diagnosis from a search result. For an investigation-only
+spike, return the question, known evidence, bounded experiments, decision criteria and remaining
+uncertainty. Do not run experiments or start `spec` or implementation without a separate request.
 
 ## Process
 
