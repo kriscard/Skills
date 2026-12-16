@@ -51,15 +51,23 @@ export function applyBookingPatch(current: Booking, input: unknown): Booking {
 **Observable result:** `{ startsOn: "2026-03-01" }` can be a valid wire PATCH yet fail after merging
 with an entity whose `endsOn` is `2026-02-01`. The final error remains attributable to `endsOn`.
 Empty and unknown-key patches fail before merge. Building PATCH from `BookingFields` is deliberate:
-mechanically calling `.partial()` on a refined complete object has varied across Zod 4 minors, and a
-partial value cannot prove an invariant whose sibling field may be absent.
+current Zod throws on `.partial()` of an object with its own refinement, and a partial value
+cannot prove an invariant whose sibling field may be absent.
 
 ```ts
-const current = Booking.parse({ startsOn: "2026-01-01", endsOn: "2026-02-01" });
-BookingPatch.parse({ startsOn: "2026-03-01" }); // valid partial wire input
+import assert from "node:assert/strict";
 
-const merged = Booking.safeParse({ ...current, startsOn: "2026-03-01" });
-if (!merged.success) console.assert(merged.error.issues[0]?.path[0] === "endsOn");
+const current = Booking.parse({ startsOn: "2026-01-01", endsOn: "2026-02-01" });
+const patch = { startsOn: "2026-03-01" };
+assert.equal(BookingPatch.safeParse(patch).success, true);
+assert.throws(
+  () => applyBookingPatch(current, patch),
+  (error: unknown) => error instanceof z.ZodError && error.issues[0]?.path[0] === "endsOn",
+);
+assert.deepEqual(applyBookingPatch(current, { startsOn: "2026-01-15" }), {
+  startsOn: "2026-01-15",
+  endsOn: "2026-02-01",
+});
 ```
 
 **Alternative:** define PATCH fields separately when omission, `null`, and a value mean different

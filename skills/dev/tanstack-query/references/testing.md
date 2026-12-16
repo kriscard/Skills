@@ -13,32 +13,37 @@ the installed runner and repository conventions.
   Per-query retry options override client defaults.
 - Control `gcTime` only when the runner's open-handle behavior or the scenario requires it; do not
   globally distort production cache policy merely for tests.
-- Render through the adapter's real provider/hook/component boundary. Avoid mocking TanStack Query
-  hooks or cache internals when the contract under test is fetching, invalidation, optimistic state,
-  cancellation, or pagination.
+- Exercise imperative reads and cache identity on the real client. Use a mounted observer for
+  active invalidation and background refetch, and the real provider/hook/component for adapter or
+  UI claims. A client-only read does not install a persistent observer. Do not mock the hook or
+  cache whose behavior is at issue.
 - Await observable state with the runner's async utilities rather than sleeps. Account for v5
   `status` and `fetchStatus` separately.
 
 ## HTTP and MSW boundary
 
-When MSW is already installed, prefer handlers at the HTTP boundary so the real query function,
-AbortSignal, retries, cache, and UI state remain exercised. Assert consumer-visible outcomes, not
-Query internals or a mandatory list of HTTP calls. Request assertions are justified only when the
-request itself is the contract (for example, a required parameter or abort behavior), not merely
-because MSW intercepted it. Follow MSW's own setup/reset guidance and the existing harness rather
-than duplicating its mechanics here.
+For cache-only behavior a controlled promise can be enough. When transport, cancellation or
+parsing is in scope, keep the real fetcher and decoder; use `msw` for installed HTTP handlers
+and cleanup. Do not also stub the hook or client. Assert request details only when they are the
+contract. A simulated response cannot prove the real service honors that contract.
 
-A generic API or MSW test does not need this skill unless TanStack Query behavior is part of the
-contract. Conversely, a cache test need not mandate MSW when a smaller established transport seam
-can prove the behavior without replacing the subject.
+### Distinguish initial failure from failed refresh
+
+With retry controlled, return a 200 with invalid fields to an empty query: the real decoder
+must reject and no invalid data should enter the cache. Then start with a valid result, change
+the response to the malformed payload, trigger a refetch and **wait for it to fail**. On an
+ordinary v5 observer, expect `isRefetchError` and the last valid data, not an empty first-load
+error. Assert the intended warning/recovery at the UI only if that behavior is in scope. Merely
+seeing the old data can pass before the refresh even starts.
 
 ## High-value cases
 
 Cover only branches changed by the task:
 
-- equal keys deduplicate/share data; changed key inputs produce distinct requests/cache entries;
-- fresh data avoids an unwanted refetch while invalidation marks the intended family stale;
-- an enabled query responds to invalidation, while a deliberately disabled query does not;
+- overlapping reads of one key share work; changed inputs select distinct entries. A later stale
+  read may refetch even with the same key;
+- by default, invalidation refetches active, enabled, non-static queries. Check stale state rather
+  than an immediate request for inactive entries; disabled observers alone do not trigger a fetch;
 - an offline `online` query/mutation pauses without calling transport, exposes paused fetch state,
   and continues on reconnect; `always` / `offlineFirst` behavior is tested only when configured;
 - cancellation reaches the request signal and stale work cannot overwrite newer/optimistic data;
@@ -65,6 +70,8 @@ small real durations when fake timers would obscure request scheduling.
 ## Sources
 
 - [Testing guide](https://tanstack.com/query/v5/docs/framework/react/guides/testing)
+- [Observer data and error flags](https://tanstack.com/query/latest/docs/framework/react/reference/useQuery)
+- [Invalidation and freshness defaults](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults)
 - [Query cancellation](https://tanstack.com/query/v5/docs/framework/react/guides/query-cancellation)
 - [Optimistic updates](https://tanstack.com/query/v5/docs/framework/react/guides/optimistic-updates)
 - [Infinite queries](https://tanstack.com/query/v5/docs/framework/react/guides/infinite-queries)

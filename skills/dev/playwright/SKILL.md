@@ -24,15 +24,12 @@ implements and diagnoses that coverage.
 
 Use this skill when writing or adding Playwright E2E tests, creating a new suite, or
 changing persistent tests, runner configuration, fixtures, browser state, debugging, or
-migration. Load `test` for behavioral scope and its browser/E2E guidance; this skill
-supplies the runner-specific authoring process. Use `agent-browser` for one-off website
-interaction, scraping, exploratory automation, or operational browser work that does
-not belong in a Playwright suite.
-
-When a framework contract is involved, load its owner too. For example,
-`nextjs-app-architecture` owns Next.js rendering, routing, caching, and loading behavior;
-this skill owns the Playwright configuration, APIs, locators, and browser evidence used
-to verify that behavior.
+migration. Reuse `test`'s active behavioral scope and browser/E2E guidance. If not
+active, consult it when available and permitted; do not restart a caller's workflow.
+This skill supplies runner mechanics. Use `agent-browser` only for authorized one-off
+observation on a safe target when available and permitted, not as a suite substitute.
+Leave rendering, routing and server caching to their framework owner; Playwright verifies
+their browser-visible effects.
 
 **Complete when:** Playwright-specific work and adjacent owners are explicit.
 
@@ -44,13 +41,9 @@ installed package declarations, and nearby tests. Determine whether the suite us
 `@playwright/test`, `playwright`, `playwright-core`, or an experimental component-testing
 package.
 
-Run the local CLI through the owning package manager, for example:
-
-```bash
-pnpm exec playwright --version
-npm exec playwright -- --version
-yarn playwright --version
-```
+If installed, check the local CLI through the owning workspace (for example,
+`pnpm exec playwright --version`). Do not fetch a temporary runner to report its
+version as the project's.
 
 For a new suite with no resolved dependency, verify the current stable release, select
 and record a compatible target, then use that version's contracts. A request for modern

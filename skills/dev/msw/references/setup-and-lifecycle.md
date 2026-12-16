@@ -23,7 +23,9 @@ outside it; a nested worker may require a `Service-Worker-Allowed` response head
 
 ## Node
 
-Use `setupServer` from `msw/node`. One shared server per test process is the common baseline:
+Use `setupServer` from `msw/node` in the process making the request. A server in a Playwright
+runner cannot intercept the page's fetches or another process's SSR calls. One shared server
+per test process is the common baseline for sequential tests:
 
 ```ts
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }))
@@ -49,7 +51,8 @@ requires isolation.
 
 Choose the policy deliberately:
 
-- use `"error"` in bounded tests when unexpected real traffic must fail;
+- use `"error"` to block unexpected intercepted traffic in bounded tests; still assert the
+  intended response or error, since an application may catch a rejected request;
 - use `"warn"` while introducing or diagnosing coverage;
 - use `"bypass"` only when silent real traffic is intentional;
 - use a custom callback for a narrow allowlist, such as known assets or a specific external origin.
@@ -60,11 +63,19 @@ receive `{ frame, defaults }`. In v1/v2 it is request-oriented and named `onUnha
 ## Concurrent Node tests
 
 Runtime handlers are shared state when concurrent tests use the same `setupServer` instance. MSW
-v2.2+ provides `server.boundary()` to isolate handler overrides to an async scope. Use it when tests
-run concurrently and mutate handlers. It is Node-only; browser runtimes already isolate state per
-client runtime. For older MSW versions, avoid concurrent mutation or isolate tests by process. File
-parallelism is usually safe when the runner gives files separate workers; verify runner isolation
-before sharing a server or mutable mock data across files.
+v2.2+ provides `server.boundary()` in Node. It returns a wrapped function: run both the override
+and the awaited consumer inside that scope, not just the call to `.use()`.
+
+```ts
+await server.boundary(async () => {
+  server.use(unavailableHandler)
+  await verifyUnavailableState()
+})()
+```
+
+Run a concurrent baseline case to verify isolation. The boundary does not clone mutable fixture
+objects or client caches. Without this capability, isolate processes or serialize overrides.
+A shared browser worker instance also needs sequential overrides or separate client contexts.
 
 ## Vitest
 
@@ -79,18 +90,11 @@ starts for tests that do not request the worker from test context. Page contexts
 isolation, so the official integration recommends not calling `worker.stop()` after every browser
 test.
 
-Regardless of mode, concurrent tests that mutate one server or worker still need isolated boundaries
-or sequential ownership. Keep Vitest concurrency syntax, environment selection, and fake timers in
-the Vitest skill; MSW only determines which interceptor and lifecycle are required.
-
 ## Runner and environment boundaries
 
 - Use the runner's own setup-file and hook conventions.
 - Select Node, DOM, or real-browser execution from the behavior under test. Do not add JSDOM solely
   because MSW is present.
-- Browser-mode runners still require browser interception and startup ordering; Node-mode runners
-  use `setupServer` even when component rendering uses a simulated DOM. In Vitest Browser Mode,
-  initialize the browser worker in the browser project instead of substituting a Node server.
 - Check the compiler's module resolution and web-platform types against the installed MSW exports.
   Add TypeScript libraries or runtime types only when the owning environment requires them; avoid a
   blanket DOM configuration for Node-only projects.

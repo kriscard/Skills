@@ -67,9 +67,11 @@ express it directly; keep the explanation scoped to non-obvious cases.
 
 ### 6. Verify the contract
 
-Run the repository's focused formatter, typecheck, tests, and build checks that exercise
-the changed contract. Do not broaden types or weaken validation merely to make checks
-green. State what was verified and what remains runtime-dependent.
+Check changed public types in the owning project with a valid caller and a misuse the
+compiler must reject. A transpile-only build or passing runtime test is not type evidence.
+For a decoder or guard, exercise the real implementation with valid and malformed values;
+a successful typecheck cannot establish either runtime result. Run the affected repository
+checks and identify any unverified layer.
 
 ## Collected practices are not automatic policy
 
@@ -108,8 +110,8 @@ collected practice has one canonical section; the catalog is an index, not a sub
   assertions, compiler contracts, and TypeScript-specific code quality.
 - Browser component props, native wrapper contracts, DOM events, browser storage, URL
   state, `postMessage`, and form feedback remain frontend concerns.
-- Framework behavior, testing architecture, formatting policy, and performance findings
-  remain with their established owners unless the TypeScript contract itself is the issue.
+- Use `zod` for Zod parsing semantics and `test` for behavioral coverage. Keep framework
+  behavior, formatting policy, and performance findings with their established owners.
   The testing/diagnostics reference preserves collected practices in full for selection;
   it does not override those owners or authorize app runs, telemetry changes, or new tools.
 

@@ -5,22 +5,25 @@
 ## Observe before intercepting
 
 Use request/response events or a predicate-based wait when the test only needs evidence.
-Add routing when the test must control a request: `continue`/`fallback` to reach the
-network, `fulfill` to answer it, and `abort` to fail it. Match the narrowest stable URL,
-method, resource, or payload contract so unrelated traffic remains real.
+Add routing only to control a request. `fulfill` supplies a response, `abort` fails the
+request, and `continue` sends it to the network immediately, skipping later handlers.
+`fallback` (v1.23+) tries the next matching handler, then the network if none handles it.
+Narrow matches and permit only intended traffic.
 
 Register event waits and routes before the triggering action. Keep route lifetime scoped
 to the test or fixture that owns it, and remove persistent handlers when their scope
-outlives one test. Review ordering when multiple routes can match; broad handlers can
-shadow narrower ones.
+outlives one test. Page routes take precedence over context routes; within a scope the
+last registered matching route runs first. Register `context.route` before opening a
+popup to intercept its first navigation, which a route on that page would miss.
 
 ## Choose the real boundary
 
 Network routing changes the system under test. Use it when the intended boundary is the
 browser/client behavior under a controlled HTTP response, failure, or edge case. Keep
-real backend/deployed integration when the requirement depends on actual server wiring,
-auth, persistence, caching, or protocol behavior. The `test` skill owns that boundary
-decision; this reference owns Playwright's interception mechanics.
+the authorized test backend real for server wiring, auth, persistence or protocol claims.
+Enabling routing disables the browser HTTP cache, even if a handler just continues the
+request. For cache reuse, run without routes (including fixture routes) and observe the
+real cache behavior instead.
 
 When modifying a real response, preserve the status, headers, and body fields relevant
 to browser behavior. Make synthetic errors deliberate and assert the user-visible
@@ -28,11 +31,11 @@ recovery path.
 
 ## Service workers, WebSockets, and HAR
 
-If routes or network events appear missing, inspect service-worker ownership before
-rewriting selectors or adding sleeps. Current Playwright docs describe service-worker
-limitations and version-specific behavior; `serviceWorkers: 'block'` may be appropriate
-when Playwright routing must own the request. Do not combine Playwright routing and an
-application mocking service worker without deciding which layer owns interception.
+If a worker handles a request, Playwright page/context routes can miss it. Choose one
+owner: use `msw` for MSW worker setup and overrides, or disable that mock worker for a
+Playwright-routed scenario. Use `serviceWorkers: 'block'` only when workers are outside
+the claim; it invalidates a test of worker behavior such as offline recovery. Browser
+routes do not intercept server-side fetches made by a separate application process.
 
 Use HAR replay for a justified recorded protocol surface, not as an opaque replacement
 for understanding handlers. Keep recorded data free of secrets and refresh it when the
@@ -70,6 +73,8 @@ parallelism, retries, or shards.
 ## Official sources
 
 - [Network](https://playwright.dev/docs/network)
+- [Page route precedence, popup and cache limitations](https://playwright.dev/docs/api/class-page#page-route)
+- [Route fallback and continuation](https://playwright.dev/docs/api/class-route#route-fallback)
 - [Isolation](https://playwright.dev/docs/browser-contexts)
 - [Authentication](https://playwright.dev/docs/auth)
 - [Parallelism](https://playwright.dev/docs/test-parallel)

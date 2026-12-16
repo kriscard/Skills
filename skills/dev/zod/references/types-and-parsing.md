@@ -26,8 +26,8 @@ const SubscriptionSchema = SubscriptionWire.transform((wire) => ({
 
 type Subscription = z.output<typeof SubscriptionSchema>;
 
-export async function getSubscription(id: string): Promise<Subscription> {
-  const response = await fetch(`/api/subscriptions/${encodeURIComponent(id)}`);
+export async function getSubscription(id: string, signal: AbortSignal): Promise<Subscription> {
+  const response = await fetch(`/api/subscriptions/${encodeURIComponent(id)}`, { signal });
   if (!response.ok) throw new Error(`Subscription request failed: ${response.status}`);
 
   const payload: unknown = await response.json();
@@ -35,8 +35,11 @@ export async function getSubscription(id: string): Promise<Subscription> {
 }
 ```
 
-**Observable result:** HTTP failure and contract failure both reject the query function; success puts
-`Subscription`, including a real `Date`, into the cache. Components do not parse it again.
+**Observable result:** `queryFn: ({ signal }) => getSubscription(id, signal)` rejects on HTTP,
+JSON syntax, or schema failure. Success caches a `Subscription` with a real `Date` in memory.
+If that cache crosses a JSON-only hydration or persistence boundary, verify the round trip:
+keep the validated timestamp string until use or pair serialization with restoration. The
+inferred type cannot restore a `Date` from a string.
 
 **Alternative:** use `safeParse` when this caller can recover locally. If Query still needs an error
 state, inspect the structured issues and throw a boundary-specific error rather than returning an
@@ -44,8 +47,9 @@ invalid success value. Keep `SubscriptionWire` and a separate mapper when the wi
 publish JSON Schema, when mapping has domain dependencies, or when domain construction deserves its
 own tests.
 
-**Failure check:** test a non-2xx response, malformed JSON shape, extra key under the chosen strict
-policy, invalid timestamp, and valid output. Query retry/cache/rendering behavior remains Query-owned.
+**Failure check:** exercise the fetcher with non-2xx, broken JSON, and a 200 with invalid fields.
+Test strict keys, timestamp rejection and the actual transformed value directly on the schema.
+Use `tanstack-query` for cache, retry and hydration evidence, not for a schema-only check.
 
 ## Pattern: precise raw order to trusted command
 
@@ -101,7 +105,10 @@ Representative runtime assertions:
 ```ts
 import assert from "node:assert/strict";
 
-assert.equal(parseOrder({ id: "o1", quantity: "12" }).success, true);
+assert.deepEqual(parseOrder({ id: "o1", quantity: "12" }), {
+  success: true,
+  data: { id: "o1", quantity: 12 },
+});
 for (const quantity of ["", "   ", "0", "-1", "1.5"]) {
   const result = parseOrder({ id: "o1", quantity });
   assert.equal(result.success, false);
@@ -122,8 +129,9 @@ type RawSubscription = z.input<typeof SubscriptionSchema>;
 type Subscription = z.output<typeof SubscriptionSchema>;
 ```
 
-The schema input type describes values accepted by the schema; the actual external value remains
-`unknown` until `parse` succeeds. Infer contract types instead of maintaining a duplicate interface.
+The input type describes a static representation, not proof of validity: `""` is a `string`
+but fails the quantity grammar. External input stays `unknown` until parsing succeeds.
+Infer contract types instead of maintaining a duplicate interface.
 An independent domain type is appropriate when its representation or invariants intentionally differ.
 
 A form often has string-valued intermediate state even when submission needs numbers:
@@ -241,4 +249,5 @@ successful query unless fallback is the documented product behavior and separate
 - [Schemas, coercion, transforms, formats, defaults, and refinements](https://zod.dev/api)
 - [Codecs and safe direction APIs](https://zod.dev/codecs)
 - [TanStack Query functions and thrown errors](https://tanstack.com/query/latest/docs/framework/react/guides/query-functions)
+- [Query hydration and serialization](https://tanstack.com/query/latest/docs/framework/react/guides/ssr)
 - [React Hook Form resolvers](https://github.com/react-hook-form/resolvers)

@@ -67,9 +67,21 @@ Import `http` and `HttpResponse` from `msw`. Resolvers receive one object argume
 ```ts
 import { http, HttpResponse } from "msw"
 
-http.post("/users", async ({ request }) => {
-  const input = await request.json()
-  return HttpResponse.json({ id: "user-1", ...input }, { status: 201 })
+http.post("https://api.example.test/users", async ({ request }) => {
+  // This service distinguishes malformed JSON from an invalid name.
+  let input: unknown
+  try {
+    input = await request.json()
+  } catch {
+    return HttpResponse.json({ error: "Invalid JSON" }, { status: 400 })
+  }
+  if (
+    !input || typeof input !== "object" || !("name" in input) ||
+    typeof input.name !== "string" || !input.name.trim()
+  ) {
+    return HttpResponse.json({ error: "Name required" }, { status: 422 })
+  }
+  return HttpResponse.json({ id: "user-1", name: input.name }, { status: 201 })
 })
 ```
 
@@ -86,10 +98,13 @@ import { http, HttpResponse } from "msw/http"
 Use the installed v1 `rest` namespace and `(req, res, ctx)` response-composition contract. Do not
 mix `HttpResponse`, `http`, or Fetch-body parsing into a v1 codebase unless the task is a migration.
 
-Use `HttpResponse.json()`, `.text()`, `.html()`, `.arrayBuffer()`, `.formData()`, `.error()`, or the
-constructor according to the desired wire response. Set status and headers in the response init.
-Model HTTP errors as HTTP responses; use `HttpResponse.error()` only when the scenario is a network
-failure.
+## Verify the failure the client actually sees
+
+With v2/v3, `HttpResponse.json({ error: "Unavailable" }, { status: 503 })` resolves `fetch`
+with a non-OK response; `HttpResponse.error()` rejects it without a response. A 200 with a
+wrong-shaped body exercises the real decoder instead. Do not throw from the resolver to model
+these failures. Drive the real caller and check its error or recovery path; a green mock cannot
+prove server validation or persistence.
 
 One-time behavior uses the handler option `{ once: true }` in v2/v3. Restore exhausted one-time
 handlers only when repeating that scenario is intentional. In v1, use the installed response
@@ -116,8 +131,8 @@ These operations are different:
 - returning nothing falls through to the next matching handler and is not passthrough.
 
 In v2, utilities are generally imported from `msw`. In v3, use their designated paths such as
-`msw/utils/passthrough` and `msw/utils/bypass`. Confirm exports against the installed package before
-editing.
+`msw/utils/passthrough` and `msw/utils/bypass`. Both can send real traffic; use only for approved
+destinations, never as a fallback for an unexplained mock miss.
 
 ## Timing and client state
 

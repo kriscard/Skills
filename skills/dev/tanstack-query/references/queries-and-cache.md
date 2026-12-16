@@ -5,7 +5,9 @@
 ## Start from one resource definition
 
 A key is a serializable top-level array. Include the resource identity and every input that changes
-the result. Object-property order hashes deterministically; array order remains significant.
+the result, including a stable tenant/account scope for identity-dependent data in a shared
+client. Never use access tokens as keys. Object-property order hashes deterministically;
+array order remains significant.
 
 Reuse the project's existing typed API boundary. Here `getIssues({ projectId, filters, signal })`
 handles transport failures and establishes the `Issue[]` contract before resolving; use the existing
@@ -64,8 +66,9 @@ unneeded warming.
 
 A query function coordinates a repeatable read. The transport/API boundary performs HTTP concerns,
 authentication, runtime decoding when the application requires it, and error classification. Query
-stores the successful value returned from that boundary. Domain functions operate on typed values;
-observers and UI choose their projections.
+stores the successful value returned from that boundary. `undefined` is not successful query
+data. For a legitimate empty response, return the contract's explicit `null` or empty collection
+instead of parsing an empty body or swallowing failures. Observers choose their projections.
 
 ```ts
 async function getInvoice(id: string, signal: AbortSignal): Promise<Invoice> {
@@ -210,9 +213,10 @@ Use the operation that restores truth:
 - `queryClient.query(options)` for current imperative reads; await it when failure belongs to the
   caller, or attach an intentional rejection handler for non-blocking warming.
 
-Do not infer a method from a blog post or another adapter. Check the installed client declaration;
-current releases expose unified `query`/`infiniteQuery`, while a project pinned to a different
-capability surface must use its actual exports without forcing an upgrade.
+Check the installed client declaration. Examples here and in the SSR reference use unified
+`query`/`infiniteQuery`. On clients without `query`, `fetchQuery` returns data or rejects;
+`prefetchQuery` warms without returning data or propagating fetch errors. Do not use the latter
+to prove a loader succeeded or to catch a fetch error.
 
 ## Cancellation
 
@@ -224,6 +228,8 @@ non-Suspense observer when transport abort on observer loss is required.
 
 ## Sources
 
+- [QueryClient imperative methods](https://tanstack.com/query/latest/docs/reference/QueryClient)
+- [Query function results and errors](https://tanstack.com/query/latest/docs/framework/react/guides/query-functions)
 - [Query options](https://tanstack.com/query/latest/docs/framework/react/guides/query-options)
 - [Query keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys)
 - [Important defaults](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults)

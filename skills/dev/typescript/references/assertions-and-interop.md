@@ -23,14 +23,33 @@ ordinary code; current policy does not blanket-ban dynamic mechanisms at their r
 
 ### Suppressions describe a real contract
 
-Use `@ts-expect-error` for an intentional incompatibility that should fail when no diagnostic
-remains. Keep it on the exact line and explain the repository/upstream contract when not
-obvious. It checks that some diagnostic exists, not that a specific diagnostic code exists.
+Place [`@ts-expect-error`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html#-ts-expect-error-comments)
+immediately **above the line with the diagnostic**, sometimes a property inside a multiline
+expression. It detects a missing diagnostic, not the diagnostic code. In a negative type
+fixture, confirm the intended error without the directive first, then isolate the misuse:
+
+```ts
+import { setMode } from './settings'; // accepts { mode: 'read' | 'write' }
+setMode({ mode: 'read' });
+setMode({
+  // @ts-expect-error — unknown mode must remain invalid
+  mode: 'other',
+});
+```
+
+Use the real export in the project's type-only fixture, not a duplicate declaration or
+a test executed as JavaScript. Verify that the fixture is included in the check.
 Prefer a declaration fix or local augmentation when that is the durable owner. Avoid
 broad disables and `@ts-ignore` when an expected failure can be expressed. Never weaken a
 public contract, add `any`, or widen merely to silence checks.
 
 ### Compiler contracts
+
+Prefer the owning typecheck script or project mode (`tsc -p <config> --noEmit` where
+compatible). Passing source filenames instead bypasses project settings; [TypeScript 6.0](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html)
+reports TS5112 when a config would be ignored. Neither `--ignoreConfig` nor an emit pass
+with [`--noCheck`](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html#the---nocheck-option)
+proves the project contract.
 
 Read the full `tsconfig` extension chain and generated defaults. Compiler flags are
 repository migrations, not local style toggles. Evaluate effects on public contracts,

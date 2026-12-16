@@ -59,20 +59,20 @@ import { test, expect } from './fixtures';
 
 test('saved display name survives reload', async ({ page }) => {
   await page.goto('/settings/profile');
-  await page.getByRole('textbox', { name: 'Display name', exact: true }).fill('Robin');
+  const name = page.getByRole('textbox', { name: 'Display name', exact: true });
+  await expect(name).toHaveValue('Sam'); // seeded by the account fixture
+  await name.fill('Robin');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText('Profile saved');
 
   await page.reload();
-  await expect(page.getByRole('textbox', { name: 'Display name', exact: true })).toHaveValue(
-    'Robin',
-  );
+  await expect(name).toHaveValue('Robin');
 });
 ```
 
-The awaited confirmation represents this app's save-completion contract; the reload
-checks that the value is not merely local UI state. If the app can display cached data
-after reload, use an independent server read or fresh session to establish persistence.
+The distinct starting value catches a no-op save. The confirmation and reload prove what
+this browser shows, not a database write. If the app can restore cached or draft data,
+verify persistence with an independent server read or a clean session without that data.
 The fixture owns authentication/data lifecycle; this test owns the profile-edit journey.
 Do not introduce a page-object class or route mock solely to shorten this example.
 
