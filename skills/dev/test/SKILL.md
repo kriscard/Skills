@@ -57,29 +57,26 @@ Completion: the selected boundary is named and can fail when the observable beha
 
 ### 4. Load applicable guidance
 
-Read `references/behavior.md` before writing, changing, reviewing, or relying on test evidence. Load other references only when their branch applies.
-
-For runner-specific syntax, apply the runner-skill routing table below. Runner guidance supplies syntax; this skill owns behavioral scope, evidence, and completion.
-
-Completion: behavior guidance and every applicable branch reference are loaded, and runner syntax matches the installed version.
+Read `references/behavior.md`, then use the routing tables below for applicable TDD, integration, browser, and runner guidance. Runner skills supply syntax; this skill owns behavioral scope and proof.
+Reuse any active runner or diagnosis context instead of calling back into it.
+When advising a parent workflow, return the relevant check or evidence gap; do not
+start a second test plan, request new actions or extend the authorized edit surface.
 
 ### 5. Write the smallest credible test
 
 Call the system through the interface its consumer uses and assert the outcome that consumer observes. Follow nearby conventions unless they weaken the behavior contract.
 
-- For explicit TDD or a bug with an obvious cheap regression target, load `references/tdd.md` and establish red evidence before the production change.
-- For database, HTTP, queue, filesystem, process, provider, or service boundaries, load `references/integration-boundaries.md`.
-- For component browser behavior or end-to-end flows, load `references/browser-and-e2e.md`.
+For TDD or a cheap regression target, establish red evidence before the production change. Otherwise, when a green result could be misleading, run a safe contrasting case that exposes a plausible false positive.
 
-Keep setup proportional to the behavior. A test is complete only when its failure would identify a broken contract rather than an incidental refactor.
-
-Completion: the test reaches the selected observation point, fails when the contract is broken, and contains no assertion disconnected from the behavior.
+Completion: the check distinguishes a broken contract from an incidental refactor and adds evidence the existing suite lacks.
 
 ### 6. Execute the evidence loop
 
 Run the focused command first. Classify failures as product behavior, test logic, environment/setup, or an unresolved contract. Correct the responsible layer; preserve unexpected evidence instead of updating assertions merely to make the run green.
 
-After the focused check passes, run the smallest broader suite and static checks capable of detecting collateral breakage. Use repository commands rather than inventing a parallel test path.
+A pass on retry is conflicting evidence. Preserve the first failure, seed, order, worker count, and trace where available. Compare bounded runs alone and in the failing suite context; vary one factor such as shared state, clock, or parallelism. Route unexplained variation to `debug`. Don't hide it with sleeps, wider timeouts, retries, or weaker assertions.
+
+After the focused check passes, rerun the affected suite and static checks using repository commands. For flake repairs compare failure counts over equivalent trials under the original trigger, not just a single green rerun.
 
 Completion: focused and affected checks have run, and every failure is fixed or reported with its command and evidence.
 

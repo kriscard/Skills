@@ -14,7 +14,8 @@ Inspect the smallest complete ownership chain:
    directory.
 3. Inspect manifests, lockfiles, installed versions, scripts, build/run configuration, test setup,
    fixtures, and CI commands.
-4. Run local command help when it is the authoritative source for available flags or subcommands.
+4. Inspect scripts before invoking them, even for help. Use local help for flags only when it is
+   safe and read-only; otherwise inspect declarations or source.
 5. Search for local skills, verification docs, browser/API/CLI helpers, smoke scripts, process
    managers, seeded environments, and artifact conventions.
 6. Discover supported deadline and cancellation mechanisms in the project, host runner, HTTP
@@ -64,13 +65,14 @@ access, or external side effect requires another explicit gate.
 Preserve unrelated user code. If a required artifact falls outside approved scope, stop and report
 the boundary rather than smuggling it into another file.
 
-## Discover bounded execution support
+## Trace side effects before startup
 
-Use [`generated-skill-contract.md`](generated-skill-contract.md) as the source of truth for every
-required operational bound, enforcement mechanism, cancellation path, cleanup rule, and blocked
-status. Discovery identifies the concrete values and exact supported owners available in this
-repository and host. Record missing capabilities as blockers rather than inventing command flags,
-helpers, frameworks, or runner behavior.
+A local URL or fresh checkout does not isolate a database, worker, webhook, email service, or CLI
+home directory. Trace effective configuration, including inherited defaults, startup migrations,
+and background jobs, without printing secrets. Identify what can change even before the doctor
+runs. Require an approved disposable destination or a verified way to disable out-of-scope effects.
+If the destination is unknown, block the affected command before launch. A disabled integration
+cannot support a claim about that integration.
 
 ## Establish target identity before driving
 
@@ -119,17 +121,5 @@ block the claim; do not install tools, bypass authentication, or downgrade the a
 Capture narrowly. Sanitize logs and screenshots, avoid collecting unrelated sensitive data, and do
 not publish evidence without approval.
 
-## Evidence and cleanup
-
-Evidence should connect:
-
-1. the public action performed;
-2. the resulting observable state;
-3. the externally visible persisted effect when the claim requires one.
-
-Mocks, types, unit tests, and CI may support a claim but do not replace observation of required real
-wiring. Conversely, a pure parser or unit contract does not need a fabricated UI run.
-
-Cleanup removes only run-owned processes and disposable state. Retain sanitized proof in the
-approved location and confirm it remains readable after cleanup. Record cleanup failures as
-failures; do not conceal stranded resources.
+Confirm the approved evidence location is separate from disposable state. After bounded cleanup,
+check that the sanitized proof remains readable and report any stranded resources.

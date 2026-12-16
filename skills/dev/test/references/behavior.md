@@ -28,18 +28,17 @@ Prefer one decisive behavioral assertion over a list of incidental calls. Intera
 
 Completion: implementation internals can be renamed or reorganized without changing the test while a broken public outcome still fails it.
 
-## Keep the assertion connected
+## Challenge a green result
 
-Trace a causal line from the action to every assertion. Apply these checks:
+Name a plausible wrong implementation that could pass: a no-op, constant result, stale fixture, or unconditional rejection. Use the smallest safe control that distinguishes it. For example, a denied edit alone could pass if all edits fail:
 
-- If collaborators returned neutral or empty values, would the test still pass? If yes, the assertion may be disconnected from the exercised path.
-- If the implementation were replaced with a trivial stub, would the test fail?
-- If a private function were renamed or extracted without behavior change, would the test still pass?
-- Could the test pass without executing the behavior named in its title?
+- Seed a known record and confirm the initial value through a public read.
+- As a reader, attempt a different value. Assert the specified denial and read back the unchanged record through an authorized observer.
+- With only the role changed to editor, require success and read back the new value.
 
-Delete assertions that only confirm the mock was configured, the framework rendered, or a private helper was called unless that fact is the accepted outcome.
+For asynchronous work, await the relevant completion or failure signal before asserting absence. A check made before the worker ran proves nothing.
 
-Completion: each assertion can fail because of a realistic violation of the named behavior.
+Where practical, run against known-bad behavior in an isolated fixture and verify the intended assertion fails, not setup. Stay within edit scope. Distinguish a passing negative case from a test actually observed failing on a defect.
 
 ## Use doubles by scope
 
@@ -47,22 +46,15 @@ The selected boundary determines what is real:
 
 - Keep the subject and the behavior-bearing path real.
 - Replace dependencies outside the chosen scope when they are slow, destructive, nondeterministic, unavailable, or controlled by another system.
-- Give doubles the smallest contract needed for the scenario.
+- Check relevant payloads, errors, and timing against an independent schema, contract fixture, or authorized sandbox. State which integration remains unproved.
 - Assert outcomes first; assert calls only for contractual interactions.
 
 A unit test may replace a repository. An integration test for that repository must keep it real. An HTTP handler test may replace a remote payment provider while keeping routing, validation, authorization, and response mapping real.
 
 Completion: doubles sit outside the declared observation boundary and cannot make the subject pass without producing the expected outcome.
 
-## Resist false confidence
+## Decide what to keep
 
-Reject tests whose only evidence is:
+For proposed or generated tests, verify discovery and execution, reliable results from fresh state, and a distinct failure the existing suite would miss. Compilation, more covered lines, a configured mock call, or a refreshed snapshot alone proves none of these.
 
-- a snapshot accepted without semantic review;
-- a mock call unrelated to an observable contract;
-- an assertion copied from the implementation;
-- coverage of lines without coverage of outcomes;
-- a happy path when the requirement is primarily about failure or recovery;
-- a test that passes before the intended behavior exists for an unexplained reason.
-
-Completion: the test would have caught the defect or missing behavior it claims to cover.
+Prefer extending a nearby case over duplicating its setup. Keep fixtures minimal, names specific to the behavior, and failures readable: include the relevant input and expected versus actual outcome, not a full state dump. Consolidate overlapping cases only after mapping each distinct risk to a surviving assertion. Review changed snapshots for meaning; never bless drift just to quiet a failure.

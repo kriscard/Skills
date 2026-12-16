@@ -61,6 +61,4 @@ Exercise applicable cases:
 - version compatibility and unknown fields;
 - cleanup after success and failure.
 
-Choose cases from accepted requirements and demonstrated risks rather than filling a generic matrix.
-
-Completion: the test covers the success or failure behavior that justified an integration boundary and reports any production semantics it could not reproduce.
+Choose cases from accepted requirements and demonstrated risks rather than filling a generic matrix. For an idempotent retry, a timeout before processing is not the same as a lost response after commit. In a disposable fixture, let the first write commit, withhold its reply, then retry the same operation key. Verify the documented response and exactly one durable effect through an independent read. If the fixture can't reproduce that window, report the gap rather than treating a mocked timeout as proof.

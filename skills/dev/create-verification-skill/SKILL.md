@@ -41,11 +41,10 @@ Name the precise job the generated skill will repeat. Select only the applicable
 - HTTP, service, or API behavior;
 - CLI, TUI, or process behavior.
 
-Define named journey contracts with preconditions, public actions, observable completion, and any
-externally visible persisted effect. Read `references/generated-skill-contract.md` and apply its
-complete execution-budget, cancellation, cleanup, port-selection, and blocked-status contract
-before designing the artifact. A parser or unit-only claim stays at its programmatic boundary; do
-not manufacture a browser journey for it.
+Read `references/generated-skill-contract.md` before designing the artifact. For each journey,
+identify the disposable starting state, public action, observable change, and any independent
+read-back. Name a false success the journey must reject, such as stale output from a prior run.
+Keep parser or unit-only claims at their programmatic boundary.
 
 **Complete when:** every proposed journey states what real behavior it proves, at which boundary,
 and what remains unsupported.
@@ -57,9 +56,7 @@ Before any durable write, package/config change, stateful journey, or unsafe act
 - the exact write set and owner of every artifact;
 - substantive generated sections and exact repository commands;
 - setup, start, doctor, actions, observations, evidence, and cleanup;
-- how the proposal satisfies the complete operational contract in
-  `references/generated-skill-contract.md`, including every discovered enforcement mechanism and
-  blocker;
+- execution budgets, enforcement, cancellation, and blockers;
 - explicit isolated-port selection and how target identity and ownership will be verified;
 - behavior claims each journey can and cannot prove;
 - any new dependency, fixture, credential mechanism, process, port, data, or external side effect;
@@ -79,9 +76,8 @@ commands supported by the host and repository; never invent an interface or requ
 library everywhere.
 
 Resolve helper paths from the generated skill directory. State the correct repository or monorepo
-working directory for every command. Apply `references/generated-skill-contract.md` as the source
-of truth for every operational requirement and blocker. Keep the artifact instructional: no new
-daemon, workflow database, control plane, or mandatory index.
+working directory for every command. Keep the artifact instructional: no new daemon, workflow
+database, control plane, or mandatory index.
 
 Use `references/examples.md` only when a concrete browser, API, CLI, or blocked-case pattern would
 help shape the project-specific result.
@@ -101,7 +97,7 @@ Classify the result as:
 
 - **proposed** — described but not written;
 - **generated** — written and structurally checked;
-- **exercised** — run against the authorized target with the required observations;
+- **exercised** — run against the authorized target; report each observed pass or failure separately;
 - **blocked** — a named requirement could not be proved, with the missing capability recorded.
 
 **Complete when:** structural checks pass or their exact failures are reported, and the status does
@@ -109,12 +105,10 @@ not overstate operational proof.
 
 ### 6. Exercise only authorized safe journeys
 
-When the user separately approved execution, establish target identity and readiness before
-driving. Execute the generated skill under the complete operational contract in
-`references/generated-skill-contract.md`. Exercise the workflow on the real authorized surface and
-capture action plus resulting state plus required persisted effect. Use the generated contract's
-port-selection and owned-process receipt rules; store actual ephemeral runtime values only in the
-run receipt.
+With separate execution approval, follow the written instructions from fresh disposable state.
+Confirm target identity, backing services, and readiness before driving the real surface. Compare
+actual results with each journey's acceptance criteria, not the agent's summary. If success
+requires an undocumented manual step, report the gap rather than claiming reproducibility.
 
 If authentication, a browser, infrastructure, target identity, or another required capability is
 unavailable, report **blocked**. Do not install replacements, weaken acceptance, or label the

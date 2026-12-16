@@ -49,9 +49,14 @@ A structurally valid skill with unbounded operational commands is generated, not
 
 ### Setup
 
-State prerequisites, dependency assumptions, build steps, fixtures, authentication mechanism, and
-disposable isolation. Separate one-time setup from per-run setup. Setup must not embed secrets or
-rely on current runtime values.
+Separate one-time prerequisites and build steps from per-run setup. Require current approval for
+the target, actions, authentication, effects, evidence, and cleanup. Writing the skill grants no
+runtime permissions. Before starting, verify where startup and background writes will go. Block
+unknown or unapproved destinations.
+
+Specify how to recreate the fixture from a known seed with fresh run-owned state (profile, data
+namespace, output directory as applicable). Do not depend on a previous journey, ambient login,
+private session history, or a fixed live identifier. Use the approved credential mechanism.
 
 ### Start and owned-process receipt
 
@@ -85,12 +90,14 @@ Each journey should include:
 
 - **ID and claim:** the user behavior it proves;
 - **surface and entry point:** browser/app, API/service, or CLI/process path;
-- **preconditions:** target, auth, fixture, data, and supported environment;
+- **preconditions:** target, auth, fixture, supported environment, and checked initial state;
 - **actions:** public operations through real supported interfaces, each with a finite command or
   interaction budget enforced by a verified runner/client;
 - **observations:** exact visible/returned/process state that marks completion within the journey
   and whole-run budgets;
-- **persisted effect:** a second read-only observation when acceptance requires durable state;
+- **control:** how the observation excludes a plausible false success, such as a pre-existing file;
+- **persisted effect:** when required, independently read back the specific change via a fresh
+  public observation, not a cached view or the write response;
 - **evidence:** sanitized artifacts and their approved location;
 - **cleanup:** only data and resources created by the journey, with its own deadline and safe
   cancellation/failure report;
@@ -113,24 +120,30 @@ covers another unexercised entry point.
 
 ### Evidence
 
-Evidence records the action and resulting state, plus an externally visible persisted effect where
-required. Examples include:
+Keep a compact sanitized record per journey: build, relevant tool versions, fixture recipe,
+working directory, actions, expected versus actual results, verdict, and cleanup outcome. Tie
+observations to the same run without retaining sensitive identifiers. Examples include:
 
 - browser semantics or app state with a narrowly scoped screenshot when useful;
 - request, response status/body, and a safe read-back for an API mutation;
 - literal command, stdout/stderr, exit status, and resulting file or process state for a CLI;
 - logs, traces, or screenshots only when sanitized and relevant.
 
-Store reproducible commands and stable artifact locations, not secrets, private data, environment
-dumps, current PIDs/ports, or session-specific values. Keep proof after owned-resource cleanup.
+Keep proof readable at an approved stable location after cleanup. Store reproducible commands,
+not secrets, private data, environment dumps, current PIDs/ports, or session-specific values.
+When repeatability is in scope and approved, rerun from fresh state and compare outcomes. One
+observed success proves one run.
 
 ### Cleanup
 
-Use exact handles recorded by the run. Give cleanup a finite deadline enforced by a verified owner,
-including the safe cancellation/escalation behavior that the project or host actually supports.
-Make cleanup scoped, idempotent where possible, and safe after partial failure. Never kill by
-process name, reset shared state, or delete user-owned data. Report any timeout or resource that
-could not be cleaned up.
+Register cleanup as each resource is acquired. Reserve time within the whole-run budget for
+bounded teardown on success, failure, timeout, or cancellation. If a write times out, it may
+have committed: reconcile through an authorized read by run key before retry or removal. If
+ownership or outcome is uncertain, stop that mutation and report possible residue.
+
+Use exact run-owned handles and idempotent teardown where supported. Never kill by process name,
+reset shared state, or delete user-owned data. Check removal or termination and report any
+unconfirmed cleanup separately from the product verdict.
 
 ## Generation versus operation
 
@@ -144,6 +157,8 @@ behavior actually observed there; record differences from the intended target.
 If operational exercise was not approved or a required capability—including a supported bounded
 runner or client timeout—is missing, report **generated, not exercised** or **blocked**. Commands
 may remain proposed with the missing prerequisite stated, but must not be labeled ready to run.
+Report the product verdict separately: an observed mismatch is a failed journey, not a missing
+capability. For cancellation or timeout, name the last confirmed step and unverified effects.
 Never describe artifact creation as successful product verification.
 
 ## Maintenance

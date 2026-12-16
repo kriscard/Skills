@@ -15,19 +15,21 @@ surface or combine several when the product actually supports them.
 
 - Surface: browser at the approved local verification target
 - Preconditions: disposable browser profile; authenticated test account through the project's
-  existing login fixture; unique title `verify-${RUN_ID}`
+  existing login fixture; confirm no draft has this run's unique title `verify-${RUN_ID}`
 - Bounds: use the discovered browser runner's supported 20-second journey deadline and 5-second
   cleanup deadline; on expiry cancel through that runner, retain bounded diagnostics, and clean up
-  only the disposable profile and draft created by this run
+  only the disposable profiles and draft created by this run
 - Action: open the product's documented New Draft entry point, enter the title and body, and save
 - Observe: the UI reports Saved and the draft route shows the unique title within the journey budget
-- Persisted effect: reload through normal navigation and observe the same title and body
-- Evidence: semantic UI snapshot plus one narrowly scoped screenshot after save
-- Cleanup: delete only `verify-${RUN_ID}` through the product's supported test cleanup path
+- Persisted effect: reopen the returned draft ID from a fresh authenticated profile and verify
+  the title and body; an optimistic Saved label alone is insufficient
+- Evidence: sanitized saved and reopened semantic states with expected versus actual content
+- Cleanup: verify ownership and delete only the captured draft ID through the approved test path;
+  confirm absence and dispose of both run-owned profiles
 ```
 
-Useful contract: success requires the action, resulting user-visible state, and read-back. A DOM
-snapshot by itself does not prove persistence.
+This journey assumes the login fixture supports isolated sessions for the same test account.
+If it does not, propose an independent authorized read-back or mark persistence unverified.
 
 ## HTTP/API server journey
 
@@ -47,10 +49,11 @@ an approved fast local fixture; derive different values from the target reposito
   runner or the HTTP client's documented timeout; timeout is a blocked doctor result
 - Preconditions: doctor confirms the service build identity and disposable namespace; credential is
   obtained through the repository's approved test mechanism
-- Journey budget: 10 seconds for POST plus read-back, with each HTTP operation using the supported
+- Journey budget: 10 seconds for absence check, POST, and read-back, each using the supported
   client timeout and cancellation path
 - Whole-run budget: 30 seconds including start, doctor, journey, and cleanup
-- Action: POST one widget with name `verify-${RUN_ID}` using the discovered endpoint and schema
+- Action: confirm `verify-${RUN_ID}` is absent in the disposable namespace, then POST one widget
+  with that name using the discovered endpoint and schema
 - Observe: expected success status and response fields defined by the public API contract
 - Persisted effect: GET the returned public identifier and observe the same name
 - Evidence: sanitized start receipt, request summary, status, bounded response fields, read-back,
@@ -81,6 +84,7 @@ that can enforce and cancel deadlines without changing the CLI's arguments.
   repository's test data
 - Command budget: 5 seconds for `python3 cli.py --output "$output_file"`, enforced and cancelled by
   the verified runner rather than an invented CLI flag
+- Control: check the output path is absent in the fresh directory before invoking the CLI
 - Observation budget: 2 seconds for bounded stdout/stderr and read-only JSON inspection
 - Whole-run budget: 15 seconds including doctor, command, observations, and cleanup
 - Action: run the discovered export command with the temporary output directory

@@ -29,7 +29,7 @@ Drive the flow through semantic roles, accessible names, labels, visible text, o
 
 Treat CSS structure, generated class names, DOM depth, timing guesses, and incidental request counts as implementation details unless the accepted contract names them.
 
-Completion: selectors and assertions survive a visual or structural refactor that preserves the user experience.
+For an accessible recovery flow, drive the keyboard path rather than just locating a named button. For example, submit a form, trigger a controlled validation error, check the field's accessible error association and expected focus, then correct and resubmit without a mouse. Verify preserved input and one saved result. Assert live-region semantics when required; don't claim an actual screen reader announcement from DOM checks alone.
 
 ## Synchronize on evidence
 
