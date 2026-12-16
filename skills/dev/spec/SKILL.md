@@ -11,7 +11,7 @@ Turn the supplied source into approved planning artifacts. This skill owns disco
 
 ## Artifact contract
 
-Every completed run writes:
+Every completed implementation-planning run writes:
 
 ```text
 docs/specs/<slug>/
@@ -31,11 +31,17 @@ Use stable identifiers throughout:
 - `T1` — implementation task
 - `V1` — expected or captured verification evidence
 
+## Review writing
+
+Open each stage with the decision, not the research trail. In the first few sentences, tell the reviewer what to approve, why it matters, what would change, and what remains undecided. Distinguish prior commitments from new choices. Surface consequential exceptions here, even when rare.
+
+Aim for a 30–60 second orientation and one or two pages of primary review for typical work. Use descriptive headings, short paragraphs and concrete examples. Use a compact table only when it makes cases easier to compare. Put precise contracts, traceability, source inventories and hashes after the explanation. Keep one authoritative account of each rule; link rather than repeat it. Never cut guarantees to fit a length target.
+
 ## Lifecycle
 
 Run these stages in order. Load a stage reference only when that stage begins.
 
-1. **Discover.** Read `references/source-and-discovery.md`. Retrieve the source, inspect the repository, classify unknowns, and resolve decisions that block requirements.
+1. **Discover.** Read `references/source-and-discovery.md`. Retrieve the source, inspect the repository, classify unknowns, and resolve decisions that block requirements. For an explicitly investigation-only spike, follow the discovery stop instead of entering stage 2.
 2. **Requirements.** Read `references/requirements-stage.md`. Write only the Requirements layer of `spec.md`, then run its review gate.
 3. **Design.** Read `references/design-stage.md`. Add the Technical Design layer without rewriting approved requirements, then run its review gate. A material requirements change returns to stage 2.
 4. **Plan.** Read `references/planning-stage.md`. Derive `plan.md` from the approved `spec.md`, then run its review gate. A behavior or design change returns to the owning upstream stage.
@@ -79,4 +85,4 @@ During this skill:
 - keep unresolved blockers explicit instead of approving around them;
 - treat edits to an approved stage as invalidating that stage and every dependent approval.
 
-Completion requires all three canonical files, matching SHA-256 hashes in `approval.md`, and explicit approval of the current requirements, design, and plan. Report the artifact directory as the handoff for a separate `implement` request, then stop. Approval of this planning workflow does not itself authorize implementation.
+Implementation planning requires all three canonical files, matching SHA-256 hashes in `approval.md`, and explicit approval of the current requirements, design, and plan. Report the artifact directory as the handoff for a separate `implement` request, then stop. Approval of this planning workflow does not itself authorize implementation.

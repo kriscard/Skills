@@ -6,37 +6,41 @@ Requirements define observable behavior and product boundaries before internal d
 
 ## Write `spec.md`
 
-Create the file with this structure:
+Use this outline, combining headings for small changes:
 
 ```markdown
 # Spec: <title>
 
-## Source context
-
 ## Requirements
 
-### Summary and problem
+<Ask for approval of behavior only. Name the user impact, proposed change and any exception.>
 
-### Users and outcomes
+### What happens today and why it matters
 
-### Scope
+### What changes and what stays the same
 
-### Non-goals
+### Scope, non-goals and constraints
 
-### Constraints
+### How we'll know it helped
 
 ### Observable requirements
 
 #### R1 — <outcome>
 
-### Edge cases and failure expectations
-
 ### Acceptance criteria
 
 ### Open product decisions
+
+### Source context
 ```
 
-Adapt subsection depth to the work, but preserve the meanings. Cite source URLs and repository paths under Source context. Keep assumptions labeled and name their owner or validation path.
+Lead with the strongest observation, not its file path. Show the same user action before and after the change. State what prior agreements still apply and what this proposal replaces. Defer technology choices to design.
+
+Name the outcome to observe after delivery and a guardrail against regressions. These differ from acceptance: a replay test can prove no second charge; monitoring shows whether duplicate charges recur. Identify the signal and any missing baseline. Never invent measurements, targets or evidence.
+
+Put failure cases beside the rule they qualify. For example, distinguish a completed retry, an in-flight duplicate and an interrupted retry. Preserve exact limits, rounding, timing and exceptions; do not compress them into “retries are safe.”
+
+Cite source URLs and repository paths under Source context. Keep assumptions labeled and name their owner or validation path.
 
 Each `R` requirement must:
 

@@ -4,7 +4,21 @@
 
 Approval applies to the current file contents, not to an earlier idea or review session.
 
+## Check readiness before every review
+
+Check the saved draft against the current stage’s pre-approval criteria. Do this yourself, not as another approval round or a checklist for the reviewer.
+
+1. Test the proposal against the strongest contrary evidence and one meaningful failure case. Check for conflicting rules, unsupported claims and changes to approved scope. Fix gaps in the current stage; apply invalidation below if the fix belongs upstream.
+2. Resolve factual questions from available evidence. Group dependent decisions that still need the reviewer, explain the consequences and recommend an option when justified. If a choice blocks the draft, ask before opening the gate. Leave decisions owned by later stages there.
+3. On revision, reconcile every annotation against the draft in one pass. Apply compatible changes together, flag conflicting requests and explain any suggestion not adopted. Check the affected examples, acceptance checks and ID links. Keep optional follow-ups out of scope unless accepted.
+
+If the same objection returns, identify what remains unresolved: missing evidence, a preference, or conflicting constraints. Bring the evidence or ask for the specific decision instead of submitting another paraphrase. Revisit a settled decision only for new evidence, a contradiction or an explicit request.
+
+Ready when the reviewer can decide the named stage without resolving known drafting errors or outstanding blockers. This check never substitutes for approval.
+
 ## Run a review gate
+
+Before opening the gate, introduce the current decision in chat. Name the file and stage, what changes and why, prior approvals and any remaining questions. For design, point directly to **Technical Design** in the Plannotator contents; leave the approved Requirements opening intact. On revision, name the material differences and their consequences since the previous review (or state that only wording changed). Do not maintain a second summary file or treat this introduction as approval.
 
 Use Plannotator by default:
 
@@ -12,7 +26,7 @@ Use Plannotator by default:
 2. Without a tool, check whether the `plannotator` CLI is available. Run `plannotator annotate <artifact> --gate --json` with a long or unlimited timeout. Classify the result by the JSON `decision` field.
 3. If Plannotator is unavailable or the user chooses chat, present or link the current artifact and ask for explicit approval of the named stage and file.
 
-An `approved` Plannotator decision is approval even when it includes non-blocking notes. An `annotated` or `dismissed` decision is not approval. Address blocking feedback in the artifact and open a new gate. Use Plan Diff in Plannotator to review revisions; in chat, summarize the exact changes before asking again.
+An `approved` Plannotator decision is approval even when it includes non-blocking notes. An `annotated` or `dismissed` decision is not approval. Address blocking feedback in the artifact, repeat the readiness check and open a new gate. Use Plan Diff in Plannotator to review revisions; in chat, summarize the exact changes before asking again.
 
 Record the approval method and which current stage it covers in working notes. Do not create final `approval.md` until Requirements, Technical Design, and Plan are all approved.
 

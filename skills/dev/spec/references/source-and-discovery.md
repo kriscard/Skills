@@ -53,7 +53,17 @@ Cite issue URLs and repository paths beside the claims they support. Do not ask 
 
 Completion: every unknown is an assumption, unresolved decision, or blocker rather than an unmarked inference.
 
-## 4. Resolve decisions
+## 4. Match the review to the work
+
+For an **investigation-only spike**, stop after discovery. Return a brief with the question, known evidence, bounded experiments (what to vary and observe), decision criteria, and remaining uncertainty. Separate findings from proposed experiments. Do not run mutating experiments, create approval artifacts, open a gate or hand off implementation. If implementation planning is requested later, start with discovery and require all three gates.
+
+For implementation planning, scale the prose, not the checks or approvals:
+
+- **Small bug:** use one reproduction, expected behavior, the boundary that must not change and a regression check. Combine related headings; skip empty sections.
+- **Feature:** follow the main user journey through the proposed change and its most important failure or recovery path. Make the smallest useful scope clear.
+- **High-risk change:** lead with exposure and exceptions. For migrations, cover existing data, concurrent operation, cutover, rollback and how to detect divergence. An apparently small fix involving billing or data loss belongs here.
+
+## 5. Resolve decisions
 
 Present the source-and-repository synthesis before questions. Grill only unresolved choices that can change observable behavior, scope, risk, or design. Group dependent questions in order, state the consequence of each option, and recommend one when evidence supports it.
 
@@ -61,7 +71,7 @@ Record settled answers as decisions. If the user accepts an assumption, promote 
 
 Completion: the source is confirmed, blockers are absent, and every remaining unknown is either a non-blocking labeled assumption or a decision with an owner.
 
-## 5. Create the artifact directory
+## 6. Create the artifact directory
 
 Choose a stable kebab-case slug from the accepted problem, create `docs/specs/<slug>/`, and keep all canonical and supporting artifacts there. If a directory for the same work already exists, continue it rather than creating a competing source of truth.
 

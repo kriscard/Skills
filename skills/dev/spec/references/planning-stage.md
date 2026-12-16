@@ -11,19 +11,28 @@ Use this structure:
 ```markdown
 # Implementation Plan: <title>
 
-## Inputs
+<Ask for approval of the delivery sequence and checks. Identify the main risk and any unresolved dependency.>
+
+## Delivery strategy
+
+<Explain the order and why it reduces risk. Name the first outcome we can verify and how.>
+
+## Risks and rollback
+
+<What could fail, how to detect it, when to stop and how to recover.>
 
 ## Execution graph
 
 ### T1 — <outcome>
-- Requirements: R1
-- Design: D1
-- Depends on: None
+Implementation boundary: <what changes, why, and what must stay unchanged>
+
 - Affected area: <paths or subsystem>
-- Implementation boundary: <what changes and what stays unchanged>
+- Depends on: None
 - Validation: V1 — <command or observable check>
 - Expected result: <specific pass condition>
 - Deviation stop: <discovery that requires upstream review>
+- Requirements: R1
+- Design: D1
 
 ## Traceability
 
@@ -35,8 +44,12 @@ Use this structure:
 
 ## Rollout and documentation
 
-## Risks and deviation stops
+## Inputs
 ```
+
+Describe the delivery sequence once; use milestones only when they clarify dependencies. Keep source links and revision identifiers under Inputs. Leave final approval hashes to `approval.md`.
+
+Write each `V` as expected evidence, not a completed check. Specify what the implementer must observe and record against the tested revision. A “saved” message is not proof: reopen the record and check its contents. For duplicate work, count external calls and charges as well as stored rows. Identify controlled substitutes and what they cannot prove.
 
 Tasks may be ordered or dependency-linked. Each task must deliver one checkable outcome and include:
 

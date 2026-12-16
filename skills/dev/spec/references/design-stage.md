@@ -11,7 +11,16 @@ Append this layer to `spec.md` without rewriting approved requirements:
 ```markdown
 ## Technical Design
 
-### Current-system evidence
+<Ask for approval of the approach. Explain how it works, why it fits and what could change the recommendation.>
+
+### Design decisions
+
+#### D1 — <decision>
+- Requirements: R1
+- Decision:
+- Evidence:
+- Trade-offs:
+- Reversal or rollback:
 
 ### Components and responsibilities
 
@@ -27,17 +36,12 @@ Append this layer to `spec.md` without rewriting approved requirements:
 
 ### Observability and operations
 
-### Design decisions
-
-#### D1 — <decision>
-- Requirements: R1
-- Decision:
-- Evidence:
-- Trade-offs:
-- Reversal or rollback:
-
 ### Assumptions and blockers
+
+### Current-system evidence
 ```
+
+Explain the main flow in plain language before detailing interfaces. For expensive-to-change decisions, compare realistic alternatives (including keeping the current approach when viable). Give the strongest argument against the recommendation, what makes reversal costly, and the observation that would change the choice. Distinguish approved constraints from proposed mechanisms.
 
 Include only applicable sections, but state `Not applicable — <reason>` when omitting a risk-bearing concern could look accidental. Add supporting artifacts when detail would bury the decision: contracts, data model, migration sequence, research notes, or decision records belong beside the canonical files and are linked from `spec.md`.
 
