@@ -40,6 +40,19 @@ For asynchronous work, await the relevant completion or failure signal before as
 
 Where practical, run against known-bad behavior in an isolated fixture and verify the intended assertion fails, not setup. Stay within edit scope. Distinguish a passing negative case from a test actually observed failing on a defect.
 
+## When the product itself uses an agent
+
+For a probabilistic workflow, define the user task and acceptable final state before
+comparing implementations. Score the answer, actual effects and effort separately.
+A convincing confirmation with no saved record fails. A correct final record with
+two charges also fails. Accept equivalent valid solutions, not just one expected trace.
+
+Use matched inputs, starting state, permissions and retry budgets. Record first-attempt
+success separately from eventual completion and reliability across repeated runs.
+Include failed attempts and human corrections in time or cost per verified completion;
+if none completed, report that rather than a ratio. A deterministic invariant still
+needs a direct assertion, not repeated model calls.
+
 ## Use doubles by scope
 
 The selected boundary determines what is real:

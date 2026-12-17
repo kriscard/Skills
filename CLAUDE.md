@@ -12,11 +12,13 @@ Node.js ≥ 18, pnpm ≥ 9
 kriscard-skills/
 ├── skills/
 │   ├── dev/                     # Development skills
+│   ├── product-engineering/     # Routing, delegation and engineering judgment
 │   ├── dotfiles/                # Shell and dotfiles skills
 │   ├── learning/                # Learning and knowledge capture
 │   ├── obsidian/                # Obsidian vault management
 │   ├── productivity/            # Productivity and workflow skills
 │   └── writing/                 # Writing and content skills
+├── docs/scenarios/              # Behavioral prompts and separate reviewer keys
 ├── scripts/
 │   └── validate-skills.mjs      # Validate skill structure and references
 └── package.json

@@ -16,6 +16,9 @@ what callers need to use it correctly: responsibility and policy owner, valid in
 outputs, effects, meaningful failures, ordering, lifecycle, concurrency and invariants
 where relevant. Separate established facts, authorized choices and unknowns. Preserve
 necessary complexity; do not invent atomicity, cancellation or retry guarantees.
+Preserve who decides and how strong the promise is. A scheduler choosing when to flush
+does not oblige callers to flush. An observable callback is not necessarily the only
+completion channel. Require evidence before turning “may” into “must” or “only”.
 
 Keep the non-obvious contract canonical near the declaration or in the existing schema/API
 documentation. Generated interfaces follow their authoritative generator/schema. Obvious
@@ -39,6 +42,11 @@ result fits, or an owning invariant can prevent the state. Retain explicit failu
 callers need to stop, recover, compensate, notify or preserve a protocol. Authorization,
 corruption, outages and data loss must not become silent success. Prove any invariant at
 its owning boundary rather than asserting away reachable states.
+
+When a reply is lost, check the operation identity, durable result and secondary effects
+before another attempt. A stable balance does not rule out duplicate notifications. Verify
+the applicable retry contract, parameter binding and key lifetime. If the outcome is still
+unknown and safe replay is not guaranteed, reconcile or stop rather than repeat the write.
 
 ## Complete bounded convention change
 

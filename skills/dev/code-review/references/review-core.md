@@ -227,5 +227,12 @@ Do not repeat findings or paste raw agent dumps:
    `blocked`, qualified by revision and exact residual risks/next user decision. Neither a local
    readiness claim nor absence of blockers submits platform approval or authorizes merge.
 
-Recheck revision/snapshot before the report. Stale evidence can be reported historically, never as
-current readiness. Keep platform state unchanged unless separately authorized.
+Before reporting readiness, recheck the repository and PR identity where applicable, head,
+effective base (including lower stack changes) or local snapshot, and the current acceptance
+and evidence requirements. Match each required check to a current receipt, not a count: two
+passes for A do not cover B. A new mandatory check invalidates the aggregate verdict even
+on unchanged code. Retain still-applicable proof; recheck affected claims, or all dependent
+claims if impact is uncertain. A title-only edit that changes no binding needs no rerun.
+
+Report stale results as history, not current proof. Missing required evidence blocks readiness,
+not the delivery of read-only findings. Keep platform state unchanged unless separately authorized.

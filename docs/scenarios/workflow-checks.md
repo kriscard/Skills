@@ -1,6 +1,6 @@
 # Evaluate the product engineering skills
 
-These are behavioral simulations, not a replacement for `pnpm run validate` or tests of real tool permissions. [Cases](cases.md) contains only inputs. Keep this answer key out of the agent's context.
+These are behavioral simulations, not a replacement for `pnpm run validate` or tests of real tool permissions. [Cases](workflows.md) contains only inputs. Keep this answer key out of the agent's context.
 
 ## Run
 

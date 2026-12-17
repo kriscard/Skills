@@ -1,10 +1,10 @@
 # Skills
 
-Agent skills for software development, Obsidian workflows, writing, productivity, dotfiles, and learning.
+Portable agent skills for product engineering, software development, Obsidian, writing, productivity, dotfiles, and learning. Use an individual skill directly or ask `kstack` to coordinate the workflow.
 
 ## Install
 
-Install the collection globally with the Skills CLI:
+Install the published collection globally with the Skills CLI. A local candidate is not available from GitHub until published. If you already use Kriscard Stack, [check compatibility and rollback](docs/product-engineering.md) before changing your installation.
 
 ```bash
 npx skills@latest add kriscard/Skills -g
@@ -24,7 +24,13 @@ Start a new agent session and make a request that matches a skill. For example:
 Review this React component for rendering bugs.
 ```
 
-The agent loads the relevant skill automatically. Skills that represent explicit workflows can also be invoked by name, such as `/daily`, `/standup`, or `/close-day`.
+Skill discovery and command syntax depend on the host. If you know the job, request the owner directly, such as `debug` or `code-review`. For an open decision, try:
+
+> Use kstack to investigate why customers retry checkout. Separate observed failures from assumptions. Recommend the smallest useful experiment. Do not edit or delegate.
+
+For independent work, state the boundaries:
+
+> Use orchestrate to plan a read-only investigation of request ownership and billing. Identify dependencies and verification gaps. Do not launch workers yet.
 
 ## Review skill migration
 
@@ -35,6 +41,16 @@ management workflow. If another collection already supplies `code-review`, choos
 before installing this version rather than silently overwriting it.
 
 ## Skill catalog
+
+### Product engineering
+
+| Skill | Use it to |
+| --- | --- |
+| [kstack](skills/product-engineering/kstack/SKILL.md) | Choose one workflow owner and decide what would prove the outcome. |
+| [orchestrate](skills/product-engineering/orchestrate/SKILL.md) | Coordinate authorized independent work, bound delegation and recover interrupted assignments. |
+| [propose-principles](skills/product-engineering/propose-principles/SKILL.md) | Turn demonstrated lessons into reviewable proposals without automatically changing skills or personal notes. |
+
+These skills use the host's tools and authentication. No separate Kstack package is required. See [workflow examples and migration checks](docs/product-engineering.md).
 
 ### Development
 
@@ -141,7 +157,7 @@ To add a skill:
 2. Add optional detail under `skills/<category>/<name>/references/`.
 3. Run `pnpm run validate` to check structure, frontmatter, and references.
 
-For behavioral and routing checks, see [engineering evaluations](evals/engineering-audit/README.md). Structural validation does not execute agent scenarios.
+For behavioral and routing checks, use the [engineering scenarios](docs/scenarios/README.md). Keep reviewer keys separate from the prompts. Structural validation does not execute agent scenarios.
 
 ## License
 

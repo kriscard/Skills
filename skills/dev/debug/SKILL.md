@@ -91,6 +91,17 @@ dependency isolation, or history comparison only when it tests a prediction. Rec
 the command, result, and which hypotheses gained or lost support. Re-rank before
 the next probe.
 
+If two fixes based on the same premise fail the same check, pause before trying a third.
+Name the shared assumption. Choose one observation that distinguishes a product defect
+from a stale expectation, broken fixture or environment mismatch. For example, an
+immediate assertion failure after two timeout increases calls for comparing the actual
+event with the agreed contract, not another delay. Preserve the failing result; do not
+weaken the check merely to pass.
+
+For an interrupted write, trace the operation ID to durable state and downstream effects.
+No response does not mean no effect. Never retry a consequential action as a probe without
+both authority and evidence that replay is safe.
+
 Use `git bisect` only with a known-good revision and a reliable red/green verdict;
 restore the original repository state with `git bisect reset` afterward. Keep
 instrumentation temporary and redact its output.

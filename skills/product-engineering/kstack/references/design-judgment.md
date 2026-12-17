@@ -1,0 +1,9 @@
+> **Read this when:** a change exposes concrete friction in callers, state, failure behavior, interfaces or conventions.
+
+# Design judgment
+
+- **Invest in design** where the current change would spread knowledge or weaken a contract. Prefer a bounded improvement inside the existing owner. Leave a clean patch alone. If an emergency requires a workaround, show what restored service, which boundary remains compromised, why repair must wait and who owns it or what event forces reconsideration. A mitigation is not a completed repair. Do not open a follow-up ticket without authority.
+- **Build the abstraction** with `codebase-design` when even the first caller would otherwise assemble the underlying mechanism. Extend the natural owner. Express today's complete operation, not raw steps or speculative registries; preserve meaningful special cases. Keep simple local conditions local.
+- **Describe interfaces first.** Resolve guarantees, inputs, failures, state transitions and effects before implementing a non-obvious contract. Preserve the policy owner and distinguish permitted behavior from mandatory or exclusive behavior. Generated declarations belong to their source; document behavior added by a wrapper. Skip obvious private helpers. Stop on unresolved promises or a redesign outside the grant.
+- **Eliminate avoidable error states** only if an ordinary or idempotent outcome is correct for every affected caller. Preserve distinctions needed for authorization, recovery, absence, integrity and external compatibility.
+- **Change conventions completely** within the relevant category, not every similar-looking name. Distinct read and write roles can justify distinct names. Ask before broadening the boundary or changing public compatibility; use `refactor` for mechanics. Avoid leaving two competing conventions by accident.
