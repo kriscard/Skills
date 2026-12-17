@@ -18,6 +18,14 @@ Keep the sender’s vocabulary, contractions, and level of formality. Cut a phra
 
 If the reader needs to do something, make it easy to see what and why. Don’t turn a hope into a deadline, a suggestion into a decision, or an update into a request. Ask a question only when a missing detail would materially change the meaning and you can’t preserve it as written.
 
+For purely stylistic cleanup, preserve the message rather than adding a decision or request. A formal RFC belongs with `docs`, not a longer chat reply.
+
 **Example:** “Just checking in to see if you’ve had a chance to look at the PR yet, since I’m hoping to merge it today.”
 
 > Hey, have you had a chance to look at the PR? I’m hoping to merge it today.
+
+## References
+
+| Priority | Load when | Reference |
+| --- | --- | --- |
+| 1 | Technical disagreement, scope pushback, risk escalation, engineering feedback or a decision request | [Engineering communication](references/engineering-communication.md) |

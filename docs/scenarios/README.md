@@ -8,6 +8,7 @@ For a quick check, copy **K2** from [coordination](coordination.md) into a fresh
 
 | Question | Inputs | Reviewer key |
 |---|---|---|
+| Can the agent recover work, draft an assignment and communicate the evidence without acting? | [Productivity](productivity.md) | [F1–F15](productivity-checks.md) |
 | Did work reach one owner and stop at the right boundary? | [Coordination](coordination.md) | [K1–K12](coordination-checks.md) |
 | Can the owner distinguish stale proof, product impact and unsafe retries? | [Decision boundaries](coordination.md) | [K13–K26](coordination-checks.md) |
 | Did the workflow honor the source, plan and review gates? | [Research through review](workflows.md) | [R, S, I, C, H](workflow-checks.md) |

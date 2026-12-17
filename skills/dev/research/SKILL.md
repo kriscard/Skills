@@ -3,7 +3,7 @@ name: research
 description: >-
   Research implementation facts, engineering decisions and team practices. Use for
   version-sensitive APIs, configuration, release changes, migrations, documented
-  behavior, comparing approaches, verifying sources or deep engineering research.
+  behavior, comparing approaches, tracing historical design rationale, verifying sources or deep engineering research.
   Answer stable conceptual questions directly.
 ---
 
@@ -27,10 +27,11 @@ narrow fact. Load matching references only for these cases:
 
 | Priority | Load when | Reference |
 |---|---|---|
+| 1 | Why an existing design was chosen, changed or retained | [Design rationale](references/design-rationale.md) |
 | 1 | Comparing options, recommending adoption or investigating competing explanations | [Decision research](references/decision-research.md) |
 | 1 | Explicit deep research, consequential choices, contested evidence or research into team practices | [Deep research](references/deep-research.md) |
 
-Combine both when applicable. For a live defect, use the debugging workflow for reproduction;
+Combine applicable references. For a live defect, use the debugging workflow for reproduction;
 research supplies external facts, not a diagnosis from a search result. For an investigation-only
 spike, return the question, known evidence, bounded experiments, decision criteria and remaining
 uncertainty. Do not run experiments or start `spec` or implementation without a separate request.
@@ -58,7 +59,7 @@ Completion: the applicable runtime/version boundary or evidence gap is explicit.
 
 ### 3. Gather primary evidence
 
-Use available documentation and web tools. Prefer sources in this order:
+For historical intent, start with the decision record and introducing change. For external facts use available documentation and web tools. Prefer sources in this order:
 
 1. versioned official documentation, specifications, and API references;
 2. maintainer repositories, release notes, migration guides, source, types, and tests;

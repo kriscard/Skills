@@ -1,6 +1,6 @@
 ---
 name: career
-description: Evidence-based career decisions, application materials, interview preparation, negotiation, performance reviews, and promotion cases.
+description: Evidence-based career decisions, application materials, interview preparation, negotiation, performance reviews, manager conversations, on-the-job development, and promotion cases.
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ Turn the user's actual target, evidence, constraints, and company context into a
 
 ## Operating loop
 
-1. Name the decision or artifact: target search, resume, interview, offer, review, or promotion case.
+1. Name the decision or artifact: target search, resume, interview, offer, review, promotion case, or development conversation.
 2. Gather only facts that can change the recommendation.
 3. Separate sourced facts, user evidence, assumptions, and jurisdiction- or company-specific unknowns.
 4. Produce only the requested artifact or recommendation. For a close decision, name the trade-off and the fact that would change your advice.
@@ -50,8 +50,13 @@ Start with the employer's current level expectations and decision process. Build
 
 Complete when strengths, evidence gaps, sponsor/manager feedback, and the next opportunities to close those gaps are explicit.
 
+## Professional development
+
+For a growth opportunity or manager conversation, start from the real assignment and feedback the user wants. A request to prepare for a one-to-one does not require a promotion assessment. Keep suggested ownership separate from agreed commitments.
+
 ## References
 
 | Priority | Load when | Reference |
 | --- | --- | --- |
+| High | Preparing for a manager conversation, choosing a growth opportunity or revisiting feedback | [Development conversations](references/development-conversations.md) |
 | High | Evaluating Staff-level trajectory or building promotion evidence | `references/staff-engineer-progress.md` |

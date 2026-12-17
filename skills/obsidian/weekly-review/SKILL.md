@@ -53,6 +53,11 @@ what to compare before changing practice. For example, did the same handoff work
 recipient knew who could make the decision? Don't launch a follow-up workflow or turn a pattern
 into a standing rule.
 
+When the permitted evidence includes an earlier recommendation, revisit it before suggesting
+another. Distinguish a proposal from an agreement, an attempt from a demonstrated effect, and
+missing evidence from failure. Keep this in **Key Findings**. Don't search other weeks, score
+compliance or turn an unaccepted idea into a carryover task.
+
 Summarize only what's needed. Leave private quotes, health details, and identifying information in
 their source notes; omit links that would expose them. Describe constraints without blaming people.
 

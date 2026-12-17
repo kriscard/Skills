@@ -10,6 +10,8 @@ description: >-
 
 Strip the patterns that mark text as AI-generated. Preserve all factual content, author stance, intended tone, and useful depth — change the delivery, not the message.
 
+Use these patterns as clues, not a replacement dictionary. Preserve technical terms, proper names, quotations and domain distinctions. “Engineering leverage” names a concept; “we leverage Git” can become “we use Git”. For tone, disagreement or a decision request, the job is communication review, not filler removal.
+
 ## The Slop Patterns
 
 Scan for these before rewriting. More slop patterns justify a stronger edit; mostly-clean text gets a light pass. Treat a pattern as slop when it adds no meaning, obscures the point, or makes the reader decode the prose. Keep intentional voice that still communicates clearly.
@@ -57,8 +59,8 @@ Scan for these before rewriting. More slop patterns justify a stronger edit; mos
 **Vague attribution**:
 
 - "Experts believe", "studies show", "industry reports suggest" — name the source when the attribution supports the claim
-- Never remove or weaken an attribution because its source is missing. Preserve the attributed wording and flag it for sourcing; do not turn attributed belief into a fact, a hedge, or the author's own claim.
-- Example: keep "Experts believe the migration will cut incidents by 30%" in the revised text and note `Source needed for "Experts believe".` Do not rewrite it as "The migration may cut incidents by 30%."
+- Never remove or weaken an attribution because its source is missing. Preserve the attributed wording and, when commentary is welcome, flag it for sourcing; do not turn attributed belief into a fact, a hedge, or the author's own claim.
+- Example: keep "Experts believe the migration will cut incidents by 30%" in the revised text and, if giving feedback, note `Source needed for "Experts believe".` Do not rewrite it as "The migration may cut incidents by 30%."
 - Keep attribution that is already specific enough to evaluate, including a named source, a cited study, a bounded group such as "three interviewees," or a deliberately anonymous source whose role and reason for anonymity matter.
 
 **Sycophantic or chatbot phrasing**:
@@ -97,28 +99,30 @@ Scan for these before rewriting. More slop patterns justify a stronger edit; mos
 
 - Short sentences land hard. Longer ones build context. Vary them.
 - Prefer active voice when naming the actor improves the sentence: "We shipped X" rather than "X was shipped by the team." Passive voice remains useful when the actor is unknown, irrelevant, or intentionally de-emphasized.
-- Specific beats general: "increased conversion by 18%" not "improved results"
+- Prefer a supplied measurement to a vague claim. Never invent a number to make prose specific.
 - The first sentence is the most important — if it's filler, cut it
 
 ## Process
 
 1. Read the full text.
-2. Identify which slop patterns appear; mention only the main classes in the note.
+2. Identify patterns that actually impede the reader.
 3. Rewrite: cut filler, verb-ify nominalizations, and clarify passive constructions only when naming the actor helps.
 4. Present the revised version or cleaned diff.
-5. Add a 2–3 line note on the key changes made, not a list of every micro-change.
+5. Compare meaning, certainty and attribution against the original. Respect copy-only and diff-only requests.
 
 ## Output Criteria
 
-**Prose mode:** return the revised text plus a 2–3 line note naming the main classes of edits. Do not list every micro-change.
+**Prose mode:** return the revised text. Include a short explanation only when helpful and permitted. For copy-only requests, return just the text, unchanged if already clear.
 
-**Code comment mode:** return a cleaned diff or edit only comments, then report what was removed. Be surgical: no code, control-flow, formatting, or behavior changes.
+**Code comment mode:** return a cleaned diff or edit only comments, then report what was removed unless asked for the diff alone. Be surgical: no code, control-flow, formatting, or behavior changes.
 
 ## Code Comment Mode
 
 When the input is a diff or the user asks to remove AI comments from code:
 
-**What to remove:**
+**Protect behavior first.** Keep compiler, build, bundler, linter, formatter, test, coverage and code-generation markers in their original positions. Examples: `//go:build`, `@ts-expect-error`, `eslint-disable-next-line`, `/*#__PURE__*/` and `# type: ignore`. Preserve shebangs, security rationale, compatibility constraints and invariants. Don't delete adjacent comments if that would retarget a directive, join tokens or change line-sensitive behavior. Keep uncertain cases. Never edit generated output by hand.
+
+**Candidates to remove only when redundant and safe:**
 
 - Comments restating what code clearly does (`// increment counter` above `counter++`)
 - Overly verbose explanations of obvious code
@@ -141,4 +145,4 @@ When the input is a diff or the user asks to remove AI comments from code:
 - Never add new claims or examples not in the original
 - Preserve the author's stance, intended audience, and recognizable voice
 - Preserve useful connective explanation; concise does not mean compressed beyond easy reading
-- If the text is mostly fine, say so — don't invent problems to fix
+- If the text is mostly fine, leave it alone. Say so only when commentary is appropriate.

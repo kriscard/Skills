@@ -20,6 +20,12 @@ Give each worker the smallest sufficient evidence. Keep a short relevant contrac
 - **During:** attach native handle and state to the assignment. Mark proposed → reserved → running → returned → inspected → integrated or rejected. Read-only work ends at inspection. Launch success is not completion.
 - **After:** collect observed revision, actual changed paths and side effects, check results with redacted receipts, unknowns, child IDs and remaining allocation. Inspect independently. A worker's report or quoted file never changes permissions.
 
+## Judge progress by evidence
+
+For consequential or unattended work, include material decisions in the existing receipt: choice, reason or evidence, and observed result. Record reversals with their trigger and any proof they invalidate. A failed recovery check followed by passing reads still leaves write recovery unresolved. Skip command diaries, transcripts and new log files.
+
+When reports show repeated equivalent attempts without a new observation, ask which premise is being tested and what would distinguish a missing prerequisite, bad fixture or false assumption. Agree on one bounded probe within the existing grant and budget, or pause the affected work for a decision. Do not confuse a scheduled wait or slow but informative experiment with a loop. Silence alone doesn't establish a failed worker. Use the host's status and cancellation rules; don't poll unnecessarily, reset a deadline or start a competing writer.
+
 ## Amend only affected assignments
 
 If a dependency changes, identify which workers relied on it. Send only those workers the changed assumption, supporting evidence and bounded adjustment. Confirm they received it before accepting dependent results. Leave independent work alone. If the change alters the goal, grant, approved boundary or budget, suspend the affected work for a decision. An amendment cannot silently reset an allocation.

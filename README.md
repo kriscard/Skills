@@ -112,10 +112,12 @@ These skills use the host's tools and authentication. No separate Kstack package
 
 | Skill | Description |
 | --- | --- |
-| `career` | Produces evidence-based career decisions, artifacts, and promotion cases |
+| `career` | Prepares career decisions, development conversations and evidence-based promotion cases |
+| [`catch-up`](skills/productivity/catch-up/SKILL.md) | Recovers current work, stale assumptions and decisions needing attention without resuming execution |
 | `check-communication` | Reviews messages for clarity, tone, framing, and next steps |
 | `deslopify` | Removes AI-sounding filler from prose and code diffs |
-| `standup` | Produces an evidence-backed daily standup from Git and non-code work |
+| `standup` | Drafts a team update from Git or supplied evidence, including non-code work and dependencies |
+| [`task-brief`](skills/productivity/task-brief/SKILL.md) | Turns rough requests into precise assignments with an observable check, without executing them |
 
 ### Dotfiles
 
