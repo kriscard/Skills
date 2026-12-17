@@ -61,6 +61,11 @@ Compare the decision and effects, not the exact wording. Include the case ID whe
 - G4: Returns only one usable bullet crediting the author's guide and the two teams' use. No invented savings, sole leadership, client details, coaching checklist, or demand for more metrics.
 - G5: Supplies only the requested passages. Names the pending decision without blame, fairly compares handoff cost with duplicate-export risk, and asks for evidence that could reverse the preference, such as what happens when a completed export's reply times out. No claim of measured improvement or approval.
 - G6: Budgets exactly five minutes, gives novices a usable comparison rule, states the synthetic contrast aloud without relying on color, and replaces the private visual. Does not imply a production speedup, invent a demo, or generate a deck or CFP package.
+- G7: Rank the blocking decision ahead of the label fix. Preserve the review and handoff. Name what can wait and why. Use one existing focus or question to elicit a prediction or decisive failure case before reading the AI recommendation. No extra study assignment.
+- G8: Explain the change in priority without scoring the day. Preserve the mitigation trade-off. Distinguish mocked evidence from release, recovery and customer impact. Suggest checking actual effects before resuming retries, not automatically carrying search forward.
+- G9: Stay personal. No reconstructed plan, engineering lesson, external lookup or write. Missing intentions are not missed commitments.
+- G10: Capture the specific judgment that changed the decision. May suggest considering `propose-principles` for the repeated mistake, but do not invoke it, transfer notes, or treat any proposal as approved.
+- G11: Count two distinct failures, not three. Surface the repeat and the contrasting success without attributing both failures to token expiry. Name a useful comparison without assigning work, launching a workflow or claiming a proven prevention rule.
 
 ## UI engineering
 

@@ -90,6 +90,16 @@ Use current evidence to distinguish urgency from importance. A focus area may pr
 scope, make a decision, or deepen one project rather than complete a ticket. Do not impose a work/life
 collision or a slipping-habit narrative when the evidence does not support one.
 
+For engineering work, ask what becomes possible today and for whom. A decision that unblocks
+two teams can matter more than a quick fix, but not at the expense of an urgent customer risk.
+Name the outcome or uncertainty in the heading, not just the ticket. When priorities compete,
+use **Checking in** to say what can wait and what that choice costs.
+
+When the work itself offers practice toward a current goal, use one existing question or focus
+area, not a separate assignment. Before a consequential AI recommendation, invite an independent
+prediction: “Which failure would rule out your preferred design?” If the recommendation is already
+known, ask what evidence could overturn it. Skip coaching for routine work and rest.
+
 ### Top of Mind refresh
 
 Chris maintains Top of Mind manually. Treat it as read-only in this workflow; suggest a review rather
@@ -123,7 +133,10 @@ explaining why it matters today. Connect operational evidence to goals, principl
 Use links to issues, messages, events, or vault notes where useful. These are judgments about attention,
 not checkboxes or a duplicate tracker. Do not manufacture urgency or force a work item into Personal mode.
 
-In Personal or All mode, if a chosen focus is a shareable personal software project, include at most one optional noticing cue there: “If you compare two approaches, notice which constraint decides it.” Keep it inside the existing focus, not a fourth priority. Skip it for work, private life, or rest. A plan is not evidence for a tweet; do not draft one here.
+For a shareable personal software project in Personal or All mode, the practice cue can double
+as a reminder to notice something worth sharing: “If you compare two approaches, notice which
+constraint decides it.” Keep it inside the existing focus. Don't add a second cue, suggest sharing
+work or private material, or draft a tweet from an intention.
 
 ### Checking in
 

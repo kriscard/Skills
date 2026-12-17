@@ -6,8 +6,8 @@ disable-model-invocation: true
 
 # Close Day
 
-Look back at the day to find useful thoughts, questions, and lessons. Keep task status in Jira or
-GitHub; Project notes are places to think, not progress reports.
+Look back at the day to find useful thoughts, questions, and lessons. Keep task status in the
+existing tracker; Project notes are places to think, not progress reports.
 
 ## 1. Read today's log
 
@@ -51,6 +51,26 @@ Omit empty sections. Separate the user's recorded thoughts from the agent's sugg
 is not proof that nothing happened. Do not invent learning or turn meeting assignments into the user's
 commitments. Summarize relevant decisions rather than quoting participants or listing attendees.
 Link evidence where it helps, checking that even the link title suits the review's audience.
+
+If today's note or conversation contains a morning focus, compare the most consequential intention
+with what the evidence shows. Explain a change of direction when the reason is recorded. A customer
+incident can justify deferring planned work. A suggested focus is not a promise. If no intention
+is available, skip the comparison rather than reconstructing it from tasks or other sessions.
+
+For engineering work, use the existing sections, not a second report:
+
+- **Today:** distinguish what changed, what was checked and where, what shipped, and what users
+  experienced. Mention gaps that matter: a passing mock test does not establish safe recovery
+  in production. Don't fetch more sources just to fill these distinctions.
+- **Thoughts and questions:** capture a consequential choice, the alternative or cost accepted,
+  and what would change the decision. If AI advice mattered, identify what evidence confirmed or
+  challenged it. Don't attribute an assistant's reasoning to the user.
+- **Actions for tomorrow:** suggest the smallest observation that could resolve a live uncertainty.
+  Don't roll unfinished work forward automatically.
+
+If the evidence demonstrates a recurring judgment problem and a concrete decision that would
+change, you may suggest `propose-principles` in chat. A one-off project choice can stay with the
+project. Don't invoke that workflow or pass along notes without an explicit request.
 
 Completion: every factual statement has a source and proposed notes/actions are visibly suggestions.
 

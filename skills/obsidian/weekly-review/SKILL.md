@@ -47,6 +47,12 @@ For example: “Monday's shorter handoff was meant to reduce interruptions. Frid
 interruptions, but there's no prior count to compare.” Keep conflicting evidence visible. Don't turn
 a draft into a lesson learned, a sequence into a cause, or a possible check into an assigned task.
 
+In **Key Findings**, distinguish separate occurrences from several accounts of the same event.
+When a choice or obstacle recurs, name what repeated, look for a contrasting result and suggest
+what to compare before changing practice. For example, did the same handoff work better when the
+recipient knew who could make the decision? Don't launch a follow-up workflow or turn a pattern
+into a standing rule.
+
 Summarize only what's needed. Leave private quotes, health details, and identifying information in
 their source notes; omit links that would expose them. Describe constraints without blaming people.
 
